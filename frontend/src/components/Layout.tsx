@@ -12,7 +12,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       <nav className="sticky top-0 z-40 w-full h-16 border-b border-default-200 bg-background/70 backdrop-blur-lg backdrop-saturate-150">
         <div className="container mx-auto h-full px-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <RouterLink to="/" className="font-bold text-inherit text-xl">Ask Cloudflare MCP</RouterLink>
+            <RouterLink to="/" className="flex items-center gap-2 font-bold text-inherit text-xl"><img src="/logo.svg" alt="" className="size-7" />Ask Cloudflare MCP</RouterLink>
 
             <div className="hidden sm:flex gap-4 ml-8">
               <RouterLink to="/" className={`text-sm ${location.pathname === "/" ? "text-primary font-medium" : "text-foreground hover:text-primary"}`}>
