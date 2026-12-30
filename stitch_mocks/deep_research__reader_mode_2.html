@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Deep Research: Reader Mode with Code Viewer Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Lora:wght@700&amp;family=Fira+Code&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }.code-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .code-scrollbar::-webkit-scrollbar-track {
+            background: #2a2a2a;
+            border-radius: 4px;
+        }
+        .code-scrollbar::-webkit-scrollbar-thumb {
+            background: #4a4a4a;
+            border-radius: 4px;
+        }
+        .code-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #6a6a6a;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#258cf4",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101922",
+              "paper-dark": "#111111",
+              "sidebar-dark": "#1C1C1C",
+              "text-main-dark": "#E5E5E5",
+              "text-secondary-dark": "#90adcb",
+              "border-dark": "#223649",
+              "code-keyword": "#c678dd",
+              "code-class": "#e5c07b",
+              "code-function": "#61afef",
+              "code-string": "#98c379",
+              "code-comment": "#5c6370",
+              "code-property": "#d19a66",
+              "code-punctuation": "#abb2bf",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "serif": ["Lora", "serif"],
+              "mono": ["Fira Code", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background-dark font-display text-text-main-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="sticky top-0 z-20 flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark bg-background-dark/80 px-6 py-3 backdrop-blur-sm">
+<div class="flex items-center gap-4">
+<div class="size-6 text-white">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+<path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold">Deep Research</h2>
+</div>
+<div class="flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-sidebar-dark text-white text-sm font-bold border border-border-dark hover:bg-border-dark transition-colors">
+<span class="truncate">Export PDF</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-sidebar-dark text-white text-sm font-bold border border-border-dark hover:bg-border-dark transition-colors">
+<span class="truncate">Share</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold">
+<span class="truncate">Ask Follow-up</span>
+</button>
+</div>
+</header>
+<div class="flex-grow container mx-auto px-6">
+<div class="grid grid-cols-12 gap-8">
+<aside class="col-span-3 h-screen sticky top-0 pt-16 opacity-60 hover:opacity-100 transition-opacity">
+<div class="flex flex-col gap-4 py-4">
+<div class="flex flex-col gap-2 text-sm">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary font-medium" href="#introduction">Introduction</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 text-text-secondary-dark font-medium" href="#chapter1">Chapter 1: Understanding Durable Objects</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 text-text-secondary-dark font-medium" href="#chapter2">Chapter 2: Implementation Details</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 text-text-secondary-dark font-medium" href="#conclusion">Conclusion</a>
+</div>
+</div>
+</aside>
+<main class="col-span-6 py-16">
+<div class="bg-paper-dark rounded-lg p-8">
+<article class="prose prose-invert max-w-none prose-headings:font-serif prose-p:text-text-main-dark prose-a:text-primary prose-code:text-primary/90 prose-code:bg-sidebar-dark prose-code:p-1 prose-code:rounded">
+<section id="introduction">
+<h1 class="text-4xl font-black font-serif leading-tight tracking-tight text-white">The Architecture of Modern Web Applications</h1>
+<p class="text-base font-normal leading-relaxed">This report delves into the architecture of modern web applications, focusing on the use of serverless functions and stateful objects for building robust, scalable systems. We will explore the benefits and drawbacks of this approach, providing concrete examples and code references. Throughout this document, you will find inline citations like this one to external resources for further reading <a href="#">[Cloudflare Docs]</a>.</p>
+<p>The primary goal is to provide a comprehensive overview that enables developers to make informed decisions when designing their own applications. We will cover key concepts, practical implementation patterns, and performance considerations.</p>
+</section>
+<section class="mt-12" id="chapter1">
+<h2 class="text-3xl font-bold font-serif">Chapter 1: Understanding Durable Objects</h2>
+<p>Durable Objects provide a single-threaded storage model that ensures consistency. Unlike traditional databases, they guarantee that only one instance of an object is active at any time, simplifying state management for collaborative applications, game servers, and more. Key features include:</p>
+<ul>
+<li><strong>Transactional Storage API:</strong> Guarantees atomic writes, preventing race conditions.</li>
+<li><strong>Global Uniqueness:</strong> An object with a given ID can only exist in one location worldwide.</li>
+<li><strong>WebSockets Support:</strong> Ideal for building real-time applications directly from a Worker.</li>
+</ul>
+<p>This unique combination of features allows developers to build complex, stateful logic at the edge, reducing latency and simplifying application architecture <a href="#">[MDN Web Docs: Fetch API]</a>.</p>
+</section>
+<section class="mt-12" id="chapter2">
+<h2 class="text-3xl font-bold font-serif">Chapter 2: Implementation Details</h2>
+<p>To implement a Durable Object, you must first define a class that exports a fetch handler. This class will be instantiated by the Workers runtime. The following card shows a reference to the main class definition used in our example project.</p>
+<div class="my-6 @container not-prose">
+<div class="flex flex-col items-stretch justify-start rounded-lg @xl:flex-row @xl:items-start shadow-[0_0_4px_rgba(0,0,0,0.1)] bg-sidebar-dark border border-border-dark">
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 p-4">
+<p class="text-white text-lg font-bold leading-tight">durable-object-class.ts</p>
+<div class="flex items-end gap-3 justify-between">
+<p class="text-text-secondary-dark text-base font-normal leading-normal font-mono text-sm">export class ChatRoom {<br/>  state: DurableObjectState<br/>  constructor(state, env) {<br/>    this.state = state;<br/>  }<br/>  // ...</p>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-primary text-white text-sm font-medium">
+<span class="truncate">View Full File</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<p>This snippet illustrates the basic structure. The constructor receives the object's state and environment, providing access to storage and other resources. The <code class="font-mono">fetch</code> handler processes incoming HTTP requests.</p>
+</section>
+<section class="mt-12" id="conclusion">
+<h2 class="text-3xl font-bold font-serif">Conclusion</h2>
+<p>Serverless functions combined with stateful entities like Durable Objects offer a powerful paradigm for modern web development. They reduce operational overhead, improve scalability, and enable developers to build sophisticated applications closer to their users. While there is a learning curve, the architectural benefits often outweigh the initial complexity for the right use cases.</p>
+</section>
+</article>
+</div>
+</main>
+<aside class="col-span-3 h-screen sticky top-0 pt-16">
+<div class="bg-sidebar-dark rounded-lg p-4 border border-border-dark/50">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-white">Appendix</h3>
+<button class="flex items-center justify-center h-8 w-8 rounded-lg text-text-secondary-dark hover:bg-white/10">
+<span class="material-symbols-outlined text-xl">menu_open</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<div>
+<h4 class="text-sm font-bold text-text-secondary-dark mb-2">Generated Files</h4>
+<ul class="flex flex-col gap-1 text-sm">
+<li class="flex items-center gap-2 p-2 rounded-md hover:bg-white/5 cursor-pointer text-text-main-dark">
+<span class="material-symbols-outlined text-base text-primary">code</span>
+<span class="font-mono">durable-object-class.ts</span>
+</li>
+<li class="flex items-center gap-2 p-2 rounded-md hover:bg-white/5 cursor-pointer text-text-main-dark">
+<span class="material-symbols-outlined text-base text-primary">description</span>
+<span class="font-mono">wrangler.toml</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold text-text-secondary-dark mb-2">Sources</h4>
+<ul class="flex flex-col gap-1 text-sm">
+<li class="flex items-center gap-2 p-2 rounded-md hover:bg-white/5 cursor-pointer text-text-main-dark">
+<span class="material-symbols-outlined text-base text-primary">link</span>
+<span>Cloudflare Docs: Durable Objects</span>
+</li>
+<li class="flex items-center gap-2 p-2 rounded-md hover:bg-white/5 cursor-pointer text-text-main-dark">
+<span class="material-symbols-outlined text-base text-primary">link</span>
+<span>MDN Web Docs: Fetch API</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-background-dark/80 backdrop-blur-sm p-4">
+<div class="relative flex flex-col w-full max-w-4xl h-[85vh] bg-sidebar-dark border border-border-dark rounded-xl shadow-2xl">
+<div class="flex items-center justify-between p-4 border-b border-border-dark flex-shrink-0">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl text-primary">code</span>
+<h3 class="text-lg font-bold text-white font-mono">durable-object-class.ts</h3>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-lg h-9 px-3 bg-white/5 text-white text-sm font-medium border border-border-dark hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-base">content_copy</span>
+<span class="truncate">Copy</span>
+</button>
+<button class="flex items-center justify-center size-8 rounded-lg text-text-secondary-dark hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</div>
+</div>
+<div class="flex-grow overflow-auto code-scrollbar p-1">
+<pre class="p-4"><code class="language-typescript text-sm font-mono leading-relaxed">
+<span class="text-code-comment">// durable-object-class.ts</span>
+<span class="text-code-keyword">export</span> <span class="text-code-keyword">class</span> <span class="text-code-class">ChatRoom</span> {
+  <span class="text-code-property">state</span><span class="text-code-punctuation">:</span> <span class="text-code-class">DurableObjectState</span><span class="text-code-punctuation">;</span>
+  <span class="text-code-property">sessions</span>: <span class="text-code-class">WebSocket</span><span class="text-code-punctuation">[]</span> <span class="text-code-punctuation">=</span> <span class="text-code-punctuation">[];</span>
+  <span class="text-code-property">messages</span>: <span class="text-code-class">string</span><span class="text-code-punctuation">[]</span> <span class="text-code-punctuation">=</span> <span class="text-code-punctuation">[];</span>
+  <span class="text-code-keyword">constructor</span><span class="text-code-punctuation">(</span><span class="text-code-property">state</span>: <span class="text-code-class">DurableObjectState</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">{</span>
+    <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">state</span> <span class="text-code-punctuation">=</span> <span class="text-code-property">state</span><span class="text-code-punctuation">;</span>
+    <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">state</span><span class="text-code-punctuation">.</span><span class="text-code-function">blockConcurrencyWhile</span><span class="text-code-punctuation">(</span><span class="text-code-keyword">async</span> <span class="text-code-punctuation">()</span> <span class="text-code-punctuation">=&gt;</span> <span class="text-code-punctuation">{</span>
+      <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">messages</span> <span class="text-code-punctuation">=</span> <span class="text-code-punctuation">(</span><span class="text-code-keyword">await</span> <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">state</span><span class="text-code-punctuation">.</span><span class="text-code-property">storage</span><span class="text-code-punctuation">.</span><span class="text-code-function">get</span><span class="text-code-punctuation">(</span><span class="text-code-string">"messages"</span><span class="text-code-punctuation">))</span> <span class="text-code-punctuation">||</span> <span class="text-code-punctuation">[];</span>
+    <span class="text-code-punctuation">});</span>
+  <span class="text-code-punctuation">}</span>
+  <span class="text-code-keyword">async</span> <span class="text-code-function">fetch</span><span class="text-code-punctuation">(</span><span class="text-code-property">request</span>: <span class="text-code-class">Request</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">{</span>
+    <span class="text-code-keyword">const</span> <span class="text-code-property">upgradeHeader</span> <span class="text-code-punctuation">=</span> <span class="text-code-property">request</span><span class="text-code-punctuation">.</span><span class="text-code-property">headers</span><span class="text-code-punctuation">.</span><span class="text-code-function">get</span><span class="text-code-punctuation">(</span><span class="text-code-string">"Upgrade"</span><span class="text-code-punctuation">);</span>
+    <span class="text-code-keyword">if</span> <span class="text-code-punctuation">(</span><span class="text-code-property">upgradeHeader</span> <span class="text-code-punctuation">!==</span> <span class="text-code-string">"websocket"</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">{</span>
+      <span class="text-code-keyword">return</span> <span class="text-code-keyword">new</span> <span class="text-code-class">Response</span><span class="text-code-punctuation">(</span><span class="text-code-string">"Expected Upgrade: websocket"</span><span class="text-code-punctuation">,</span> <span class="text-code-punctuation">{</span> <span class="text-code-property">status</span>: <span class="text-code-number">426</span> <span class="text-code-punctuation">});</span>
+    <span class="text-code-punctuation">}</span>
+    <span class="text-code-keyword">const</span> <span class="text-code-punctuation">[</span><span class="text-code-property">client</span><span class="text-code-punctuation">,</span> <span class="text-code-property">server</span><span class="text-code-punctuation">]</span> <span class="text-code-punctuation">=</span> <span class="text-code-function">Object</span><span class="text-code-punctuation">.</span><span class="text-code-function">values</span><span class="text-code-punctuation">(</span><span class="text-code-keyword">new</span> <span class="text-code-class">WebSocketPair</span><span class="text-code-punctuation">());</span>
+    <span class="text-code-keyword">await</span> <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-function">handleSession</span><span class="text-code-punctuation">(</span><span class="text-code-property">server</span><span class="text-code-punctuation">);</span>
+    <span class="text-code-keyword">return</span> <span class="text-code-keyword">new</span> <span class="text-code-class">Response</span><span class="text-code-punctuation">(</span><span class="text-code-keyword">null</span><span class="text-code-punctuation">,</span> <span class="text-code-punctuation">{</span>
+      <span class="text-code-property">status</span>: <span class="text-code-number">101</span><span class="text-code-punctuation">,</span>
+      <span class="text-code-property">webSocket</span>: <span class="text-code-property">client</span><span class="text-code-punctuation">,</span>
+    <span class="text-code-punctuation">});</span>
+  <span class="text-code-punctuation">}</span>
+  <span class="text-code-keyword">async</span> <span class="text-code-function">handleSession</span><span class="text-code-punctuation">(</span><span class="text-code-property">webSocket</span>: <span class="text-code-class">WebSocket</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">{</span>
+    <span class="text-code-property">webSocket</span><span class="text-code-punctuation">.</span><span class="text-code-function">accept</span><span class="text-code-punctuation">();</span>
+    <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">sessions</span><span class="text-code-punctuation">.</span><span class="text-code-function">push</span><span class="text-code-punctuation">(</span><span class="text-code-property">webSocket</span><span class="text-code-punctuation">);</span>
+    <span class="text-code-property">webSocket</span><span class="text-code-punctuation">.</span><span class="text-code-function">addEventListener</span><span class="text-code-punctuation">(</span><span class="text-code-string">"message"</span><span class="text-code-punctuation">,</span> <span class="text-code-keyword">async</span> <span class="text-code-punctuation">(</span><span class="text-code-property">msg</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">=&gt;</span> <span class="text-code-punctuation">{</span>
+      <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">messages</span><span class="text-code-punctuation">.</span><span class="text-code-function">push</span><span class="text-code-punctuation">(</span><span class="text-code-property">msg</span><span class="text-code-punctuation">.</span><span class="text-code-property">data</span><span class="text-code-punctuation">);</span>
+      <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-function">broadcast</span><span class="text-code-punctuation">(</span><span class="text-code-property">msg</span><span class="text-code-punctuation">.</span><span class="text-code-property">data</span><span class="text-code-punctuation">);</span>
+      <span class="text-code-keyword">await</span> <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">state</span><span class="text-code-punctuation">.</span><span class="text-code-property">storage</span><span class="text-code-punctuation">.</span><span class="text-code-function">put</span><span class="text-code-punctuation">(</span><span class="text-code-string">"messages"</span><span class="text-code-punctuation">,</span> <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">messages</span><span class="text-code-punctuation">);</span>
+    <span class="text-code-punctuation">});</span>
+  <span class="text-code-punctuation">}</span>
+  <span class="text-code-function">broadcast</span><span class="text-code-punctuation">(</span><span class="text-code-property">message</span>: <span class="text-code-class">string</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">{</span>
+    <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">sessions</span> <span class="text-code-punctuation">=</span> <span class="text-code-keyword">this</span><span class="text-code-punctuation">.</span><span class="text-code-property">sessions</span><span class="text-code-punctuation">.</span><span class="text-code-function">filter</span><span class="text-code-punctuation">((</span><span class="text-code-property">session</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">=&gt;</span> <span class="text-code-punctuation">{</span>
+      <span class="text-code-keyword">try</span> <span class="text-code-punctuation">{</span>
+        <span class="text-code-property">session</span><span class="text-code-punctuation">.</span><span class="text-code-function">send</span><span class="text-code-punctuation">(</span><span class="text-code-property">message</span><span class="text-code-punctuation">);</span>
+        <span class="text-code-keyword">return</span> <span class="text-code-keyword">true</span><span class="text-code-punctuation">;</span>
+      <span class="text-code-punctuation">}</span> <span class="text-code-keyword">catch</span> <span class="text-code-punctuation">(</span><span class="text-code-property">err</span><span class="text-code-punctuation">)</span> <span class="text-code-punctuation">{</span>
+        <span class="text-code-keyword">return</span> <span class="text-code-keyword">false</span><span class="text-code-punctuation">;</span>
+      <span class="text-code-punctuation">}</span>
+    <span class="text-code-punctuation">});</span>
+  <span class="text-code-punctuation">}</span>
+<span class="text-code-punctuation">}</span>
+</code></pre>
+</div>
+</div>
+</div>
+</div>
+</body></html>

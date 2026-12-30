@@ -140,3 +140,35 @@ def get_wrangler_vars():
         
     return config_vars
 
+
+def get_dev_vars():
+    """
+    Parses .dev.vars file to extract environment variables.
+    """
+    vars_dict = {}
+    dev_vars_path = os.path.join(PROJECT_ROOT, ".dev.vars")
+    
+    if not os.path.exists(dev_vars_path):
+        print_info(f".dev.vars not found at {dev_vars_path}")
+        return vars_dict
+
+    try:
+        with open(dev_vars_path, 'r') as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                
+                parts = line.split("=", 1)
+                if len(parts) == 2:
+                    key = parts[0].strip()
+                    value = parts[1].strip()
+                    # Remove surrounding quotes if present
+                    if (value.startswith('"') and value.endswith('"')) or \
+                       (value.startswith("'") and value.endswith("'")):
+                        value = value[1:-1]
+                    vars_dict[key] = value
+    except Exception as e:
+        print_fail(f"Error reading .dev.vars: {e}")
+        
+    return vars_dict

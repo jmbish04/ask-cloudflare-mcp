@@ -12,3 +12,6 @@ dist/
 venv/
 *.pyc
 __pycache__/
+
+# Built by "npm run build:frontend". Never commit it: the build copies .dev.vars into public/ask_cloudflare_mcp/
+public/

@@ -1,5 +1,6 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { streamText } from "hono/streaming";
+import yaml from 'yaml';
 import {
   Env,
   SimpleQuestionsSchema,
@@ -37,8 +38,17 @@ import {
 import { createSession, addQuestion, getAllSessions, getSession, getSessionQuestions } from "../core/session-manager";
 import { logAction, logError, getSessionActionLogs } from "../core/action-logger";
 import { createSSEStream, getSSEHeaders, ProgressTracker } from "../ai/utils/streaming";
+import { Hono } from "hono";
+import research from "./research";
 
 const app = new OpenAPIHono<{ Bindings: Env }>();
+
+// Create a sub-app for /api routes
+const api = new Hono<{ Bindings: Env }>();
+api.route("/research", research); // Mount the research route
+
+// Mount the /api sub-app to the main app
+app.route("/api", api);
 
 // Helper to select provider
 const getProvider = (useGemini: boolean, env: any) => {
@@ -723,7 +733,7 @@ app.openapi(engineerFixRoute, async (c) => {
     const params = c.req.valid("json");
     const id = await c.env.ENGINEER_WORKFLOW.create({
       id: crypto.randomUUID(),
-      params
+      params: params as any // Cast to satisfy strict type check
     });
     return c.json({ status: "queued", id: id.id }, 200);
   } catch (e) {
@@ -798,6 +808,49 @@ const chatAgentRoute = createRoute({
     500: { description: "Error" }
   }
 });
+
+
+/**
+ * Architect Endpoint
+ */
+const architectRoute = createRoute({
+  method: "post",
+  path: "/workflows/architect",
+  operationId: "dispatchArchitect",
+  tags: ["Workflows"],
+  summary: "Dispatch Architect Workflow",
+  request: {
+    body: {
+      content: {
+        "application/json": {
+          schema: z.object({
+            sessionId: z.string(),
+            prdContent: z.string(),
+            repoContext: z.any()
+          })
+        }
+      }
+    }
+  },
+  responses: {
+    200: { description: "Queued", content: { "application/json": { schema: z.object({ status: z.string(), id: z.string() }) } } },
+    500: { description: "Error" }
+  }
+});
+
+app.openapi(architectRoute, async (c) => {
+  try {
+    const params = c.req.valid("json");
+    const id = await c.env.ARCHITECT_WORKFLOW.create({
+      id: crypto.randomUUID(),
+      params: params as any // Cast to satisfy strict type check
+    });
+    return c.json({ status: "queued", id: id.id }, 200);
+  } catch (e) {
+    return c.json({ error: String(e) }, 500);
+  }
+});
+
 
 app.openapi(chatAgentRoute, async (c) => {
   try {
@@ -1951,6 +2004,45 @@ app.openapi(downloadSessionRoute, async (c) => {
       500
     );
   }
+});
+
+// --- OpenAPI Documentation ---
+// --- OpenAPI Request Configuration ---
+const openApiConfig = {
+  openapi: '3.1.0',
+  info: {
+    version: '1.0.0',
+    title: 'Ask Cloudflare MCP API',
+    description: 'Agentic IDE Backend for Cloudflare Workers'
+  },
+  // Security is registered globally via registry below, 
+  // but we can also document it here if needed for the top-level security requirement.
+  security: [{ ApiKeyAuth: [] }]
+};
+
+// Register Security Scheme globally via Registry
+app.openAPIRegistry.registerComponent('securitySchemes', 'ApiKeyAuth', {
+  type: 'apiKey',
+  in: 'header',
+  name: 'x-api-key'
+});
+
+// Serve /doc (Scalar/Swagger UI usually points here or to the json)
+app.doc('/doc', openApiConfig);
+
+// --- Serve /openapi.json dynamically ---
+app.get('/openapi.json', (c) => {
+  const spec = app.getOpenAPI31Document(openApiConfig);
+  return c.json(spec);
+});
+
+// --- Serve /openapi.yaml dynamically ---
+app.get('/openapi.yaml', (c) => {
+  const spec = app.getOpenAPI31Document(openApiConfig);
+  const yamlOutput = yaml.stringify(spec);
+  return c.text(yamlOutput, 200, {
+    'Content-Type': 'application/yaml'
+  });
 });
 
 export default app;

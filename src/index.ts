@@ -7,6 +7,10 @@ import { handleScheduled } from "./handlers/scheduled";
 import { RepoAnalyzerContainerConfig } from "./containers/repo-analyzer-container";
 import { ResearchWorkflow } from "./workflows/research-workflow";
 import browserRender from "./mcp/tools/browserRenderApi";
+import sessionRoutes from "./routes/session";
+import containerRoutes from "./routes/container";
+
+
 
 const app = new OpenAPIHono<{ Bindings: Env }>();
 
@@ -34,8 +38,11 @@ app.use("/api/*", async (c, next) => {
 // API routes
 app.route("/api", apiRoutes);
 app.route("/api/health", healthRoutes);
-app.route("/api/health", healthRoutes);
+
 app.route("/api/browser", browserRender);
+app.route("/api/session", sessionRoutes);
+app.route("/api/container", containerRoutes);
+
 
 // Chat Agent Route
 app.post("/api/chat", async (c) => {
@@ -77,39 +84,9 @@ app.get("/", async (c) => {
   }
 });
 
-// OpenAPI spec endpoint
-app.doc("/openapi.json", (c) => ({
-  openapi: "3.1.0",
-  info: {
-    version: "1.0.0",
-    title: "Ask Cloudflare MCP API",
-    description: `API for querying Cloudflare documentation with AI-powered analysis and GitHub integration.
-
-### AI Models
-- **Cloudflare Workers AI (Default)**
-  - Reasoning: \`@cf/openai/gpt-oss-120b\`
-  - Structuring: \`@cf/meta/llama-3.3-70b-instruct-fp8-fast\`
-
-- **Google Gemini (via AI Gateway)**
-  - Model: \`gemini-2.5-flash\``,
-  },
-  servers: [
-    {
-      url: c.env.WORKER_URL || "https://ask-cloudflare-mcp.hacolby.workers.dev",
-      description: "Production server",
-    }
-  ],
-  tags: [
-    {
-      name: "Questions",
-      description: "Endpoints for processing questions against Cloudflare documentation",
-    },
-    {
-      name: "System",
-      description: "System and health check endpoints",
-    },
-  ],
-}));
+// Redirect root OpenAPI request to the API sub-app's dynamic endpoints
+app.get("/openapi.json", (c) => c.redirect("/api/openapi.json"));
+app.get("/openapi.yaml", (c) => c.redirect("/api/openapi.yaml"));
 
 // Swagger UI - serve static file
 app.get("/swagger", async (c) => {
@@ -216,7 +193,7 @@ app.onError((err, c) => {
 });
 
 // Scheduled handler
-// Scheduled handler
+
 export default {
   fetch: app.fetch,
   scheduled: handleScheduled,
@@ -246,6 +223,8 @@ export { EngineerWorkflow } from "./workflows/engineer-workflow";
 export { GovernanceWorkflow } from "./workflows/governance-workflow";
 export { IngestionWorkflow } from "./workflows/ingestion-workflow";
 export { MaintenanceWorkflow } from "./workflows/maintenance-workflow";
+export { ArchitectWorkflow } from "./workflows/architect-workflow";
+
 
 
 // Export container configuration
@@ -257,4 +236,8 @@ export { ChatAgent } from "./ai/agents/ChatAgent";
 
 // Export Sandbox Container
 export { Sandbox } from "./containers/sandbox";
+
+// Export Session Durable Object
+export { SessionDO } from "./objects/SessionDO";
+
 

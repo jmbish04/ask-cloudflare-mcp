@@ -16,9 +16,20 @@ export class ResearchWorkflow extends WorkflowEntrypoint<Env, ResearchParams> {
         const ai = this.env.AI;
         const kv = this.env.QUESTIONS_KV;
 
-        // Helper to update status for the Frontend Visualizer
+        // Initialize Emitter
+        const emit = async (nodeId: string, label: string, status: "pending" | "running" | "completed" | "error", output?: any) => {
+            const { emitWorkflowEvent } = await import('../utils/workflow-events');
+            await emitWorkflowEvent(this.env, sessionId, { nodeId, label, status, output });
+        };
+
+        await emit("step_0", "Initializing Research Parameters", "running");
+
+        // Helper to update status for the Frontend Visualizer (legacy KV + new Event)
         const updateStatus = async (status: string, details?: string, data?: any) => {
-            // We use step.do here to ensure status updates are durable
+            // New event emission
+            await emit(`status_${status}`, details || status, "running", data);
+
+            // Legacy KV (keep for persistence/dashboard)
             await step.do(`update-status-${status}-${Date.now()}`, async () => {
                 await kv.put(`research:${sessionId}`, JSON.stringify({
                     status,
@@ -29,10 +40,8 @@ export class ResearchWorkflow extends WorkflowEntrypoint<Env, ResearchParams> {
             });
         };
 
-        await updateStatus('started', 'Initializing research parameters');
-
         // Step 1: Brainstorm
-        await updateStatus('brainstorming', 'Generating targeted research questions');
+        await emit("step_1_brainstorm", "Brainstorming Questions", "running");
         const subQueries = await step.do('brainstorm', async () => {
             const prompt = `Given the user query "${query}" and research mode "${mode}", generate 3 specific, targeted questions to ask the Cloudflare documentation.`;
             const schema = {
@@ -53,20 +62,21 @@ export class ResearchWorkflow extends WorkflowEntrypoint<Env, ResearchParams> {
                 );
                 return result.questions;
             } catch (e) {
-                console.error("Brainstorming failed:", e);
                 return [query];
             }
         });
+        await emit("step_1_brainstorm", "Questions Generated", "completed", { subQueries });
 
         // Step 2: Search Hybrid (Vector + Keyword)
-        await updateStatus('searching_hybrid', `Searching Docs & Vector DB for ${query}`);
+        await emit("step_2_search", "Searching Documentation", "running", { subQueries });
         const matches = await step.do("hybrid-search", async () => {
             const vectorService = new VectorizeService(this.env);
             return await vectorService.searchHybrid(query, { topK: 10 });
         });
+        await emit("step_2_search", "Search Completed", "completed", { matchCount: matches.length });
 
         // Step 3: Synthesis (Structured Output)
-        await updateStatus('synthesizing', 'Compiling report and code samples');
+        await emit("step_3_synth", "Synthesizing Report", "running");
         const finalOutput = await step.do('synthesize', async () => {
             const context = JSON.stringify(matches);
             const prompt = `You are a Cloudflare Expert. Analyze the data and produce a response for: "${query}". Research Data: ${context}.`;
@@ -100,7 +110,6 @@ export class ResearchWorkflow extends WorkflowEntrypoint<Env, ResearchParams> {
                     { structuringInstruction: "Produce a detailed report and valid code files if applicable." }
                 );
             } catch (e) {
-                console.error("Synthesis failed:", e);
                 return {
                     report: "Analysis failed due to model error.",
                     files: []
@@ -113,10 +122,12 @@ export class ResearchWorkflow extends WorkflowEntrypoint<Env, ResearchParams> {
             await kv.put(`research:${sessionId}`, JSON.stringify({
                 status: 'completed',
                 report: finalOutput.report,
-                files: finalOutput.files, // This feeds the CodebaseViewer
+                files: finalOutput.files,
                 timestamp: new Date().toISOString()
             }));
         });
+
+        await emit("complete", "Research Completed", "completed");
 
         return finalOutput;
     }

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PRD &amp; Architecture Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="flex h-screen w-full">
+<aside class="flex h-full w-64 flex-col justify-between border-r border-white/10 bg-[#111827] p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZ2yfUSzRvwkslNsw_Kc3voutZTlOhDltdtxXCcV77HnnHKOpK42gPbAWRlUC2tJ0U3bYHgReXpXZbL1oUsOFJpVxKIeaKoMr8N2C9vUvJbbqBBoPngJxfrqxUn8i12xfIvK2QxMmiD8JrP3yZ4tEia-SGXFoXXezkLDODZrIfTlgyBZqE50CopOB8D7vGuxMcFvzKYHeccggfW8QU1jRHiKL6-OUvIB7ab_g6iXOUITOZL2iCay4ALkhKiWl4nNX2mIjwR-V50C8");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">Kibo</h1>
+<p class="text-white/60 text-sm font-normal leading-normal">user@email.com</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2 mt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">folder</span>
+<p class="text-sm font-medium leading-normal">Projects</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined text-2xl">table</span>
+<p class="text-sm font-medium leading-normal">Templates</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined text-2xl">toggle_on</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined text-2xl">help</span>
+<p class="text-sm font-medium leading-normal">Help</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" href="#">
+<span class="material-symbols-outlined text-2xl">logout</span>
+<p class="text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</aside>
+<main class="flex flex-1 flex-col overflow-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 py-3 bg-[#111827]">
+<div class="flex items-center gap-4 text-white">
+<div class="size-5 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">PRD &amp; Architecture Studio</h2>
+</div>
+<div class="flex flex-1 items-center justify-end gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-white/10 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/20">
+<span class="truncate">Save</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-white/10 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-white/20">
+<span class="material-symbols-outlined text-xl">play_arrow</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-white/10 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-white/20">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ml-2" data-alt="Avatar of current user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3O3k997_5_6MfeHWvLWpyI5KgigdbzCCEqqcU02uj1jhN5bZcg_a536Y9Sk0boUWixAcsjKd-cWmU0BzZ3frmB2NXMxmsyr1PT1GIvGygXHNc_YzsbJUYAfmOacSeaWn3ZkQ37Pt4CMldn8QJZIYS9DvGfBUFTgLE2Egsx6Gr47ZQAS6lTFhYhQNRCYAMJvBiRG2QoNdFjn8ow_tM8Gle3jPYFYlyZTZOPaH53n7KDFMNu3QgpfcpfslFxCejzGpzv_6t0IF9ofo");'></div>
+</div>
+</header>
+<div class="relative flex flex-1 overflow-hidden">
+<div class="grid grid-cols-2 flex-1 gap-px bg-white/10">
+<div class="flex flex-col bg-[#1F2937] p-6 overflow-y-auto">
+<div class="flex flex-wrap justify-between gap-3 mb-6">
+<div class="flex flex-col gap-1">
+<p class="text-white tracking-tight text-3xl font-bold leading-tight">PRD: Vector Search Service</p>
+<p class="text-white/60 text-sm font-normal leading-normal">Editing</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-white/10 text-white text-sm font-medium leading-normal hover:bg-white/20">
+<span class="truncate">Share</span>
+</button>
+</div>
+<div class="prose prose-invert max-w-none text-white/90 leading-relaxed text-lg">
+<p>The service will ingest PDF documents and store embeddings.</p>
+<div class="relative">
+<p class="bg-primary/20 text-primary p-4 rounded-lg">We will use Cloudflare Vectorize for storage and Workers AI for embedding generation.</p>
+<div class="absolute -bottom-2 translate-y-full w-full max-w-xl left-0 z-10">
+<div class="flex flex-col gap-4 rounded-lg bg-[#2d3748] p-4 shadow-2xl border border-white/10">
+<div class="flex flex-col gap-2">
+<h3 class="text-base font-bold text-white">AI Suggestion</h3>
+<p class="text-sm text-white/80">This change introduces a robust, serverless stack for handling vector embeddings, leveraging integrated services for optimal performance and scalability.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex flex-1 items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-md h-9 px-3 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span class="truncate">Approve</span>
+</button>
+<button class="flex flex-1 items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-md h-9 px-3 bg-white/10 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/20">
+<span class="material-symbols-outlined text-lg">cancel</span>
+<span class="truncate">Reject</span>
+</button>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-white/80" for="comment">Comment</label>
+<div class="flex items-center gap-2">
+<input class="block w-full rounded-md border-0 bg-white/5 py-2 px-3 text-white placeholder:text-white/40 ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-primary/80 sm:text-sm sm:leading-6" id="comment" placeholder="Add a comment..." type="text"/>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-md h-9 bg-white/20 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-3 hover:bg-white/30">
+<span class="material-symbols-outlined text-lg">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col bg-[#1F2937] overflow-y-auto">
+<div class="flex flex-col h-1/2 p-6 border-b border-white/10">
+<p class="text-white text-lg font-semibold mb-4">AI Chat</p>
+<div class="flex flex-col gap-4 text-sm">
+<div class="flex justify-end">
+<p class="bg-blue-600/30 text-blue-300 rounded-lg p-3 max-w-sm">Make sure every module has health checks.</p>
+</div>
+<details class="group">
+<summary class="flex items-center gap-2 cursor-pointer text-white/60 hover:text-white">
+<span class="material-symbols-outlined text-lg transform transition-transform group-open:rotate-90">chevron_right</span>
+<span class="font-medium">Agent Reasoning</span>
+</summary>
+<div class="mt-2 ml-4 pl-4 border-l-2 border-blue-500/50">
+<p class="text-white/80 p-3 bg-white/5 rounded-lg">Reading ask-cloudflare-mcp standards... Enforcing health.ts pattern.</p>
+</div>
+</details>
+<div>
+<p class="bg-white/10 text-white rounded-lg p-3 max-w-sm">I've updated the Architecture section and am generating the folder structure now.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col h-1/2 p-6">
+<p class="text-white text-lg font-semibold mb-4">Live Architecture Preview</p>
+<div class="font-mono text-sm text-white/80 space-y-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-base text-yellow-400">folder</span>
+<span>src/</span>
+</div>
+<div class="pl-4 flex items-center gap-2">
+<span>├──</span>
+<span class="material-symbols-outlined text-base text-yellow-400">folder</span>
+<span>ai/</span>
+</div>
+<div class="pl-10 flex items-center gap-2">
+<span>│ ├──</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>gemini.ts</span>
+</div>
+<div class="pl-10 flex items-center gap-2">
+<span>│ └──</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>health.ts</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-background-dark">New</span>
+</div>
+<div class="pl-4 flex items-center gap-2">
+<span>├──</span>
+<span class="material-symbols-outlined text-base text-yellow-400">folder</span>
+<span>db/</span>
+</div>
+<div class="pl-10 flex items-center gap-2">
+<span>│ ├──</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>schema.ts</span>
+</div>
+<div class="pl-10 flex items-center gap-2">
+<span>│ └──</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>health.ts</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-background-dark">New</span>
+</div>
+<div class="pl-4 flex items-center gap-2">
+<span>├──</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>index.ts</span>
+</div>
+<div class="pl-4 flex items-center gap-2">
+<span>└──</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>AGENTS.md</span>
+<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500 text-white">Updated</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 bg-[#2d3748] text-white/80 text-xs px-3 py-1.5 rounded-full border border-white/10 shadow-lg">
+<svg class="animate-spin h-4 w-4 text-blue-400" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<span>Syncing Requirements to Code...</span>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

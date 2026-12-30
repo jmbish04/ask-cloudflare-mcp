@@ -18,9 +18,6 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
               <RouterLink to="/" className={`text-sm ${location.pathname === "/" ? "text-primary font-medium" : "text-foreground hover:text-primary"}`}>
                 Home
               </RouterLink>
-              <RouterLink to="/chat" className={`text-sm ${location.pathname === "/chat" ? "text-primary font-medium" : "text-foreground hover:text-primary"}`}>
-                Chat
-              </RouterLink>
               <RouterLink to="/sessions" className={`text-sm ${location.pathname === "/sessions" ? "text-primary font-medium" : "text-foreground hover:text-primary"}`}>
                 Sessions
               </RouterLink>

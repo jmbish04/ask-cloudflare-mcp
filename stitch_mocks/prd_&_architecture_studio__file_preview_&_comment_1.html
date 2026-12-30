@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PRD &amp; Architecture Studio: File Preview &amp; Comment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark antialiased">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<header class="flex shrink-0 items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 py-3">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+<path clip-rule="evenodd" d="M39.998 35.764C39.9944 35.7463 39.9875 35.7155 39.9748 35.6706C39.9436 35.5601 39.8949 35.4259 39.8346 35.2825C39.8168 35.2403 39.7989 35.1993 39.7813 35.1602C38.5103 34.2887 35.9788 33.0607 33.7095 32.5189C30.9875 31.8691 27.6413 31.4783 24 31.4783C20.3587 31.4783 17.0125 31.8691 14.2905 32.5189C12.0012 33.0654 9.44505 34.3104 8.18538 35.1832C8.17384 35.2075 8.16216 35.233 8.15052 35.2592C8.09919 35.3751 8.05721 35.4886 8.02977 35.589C8.00356 35.6848 8.00039 35.7333 8.00004 35.7388C8.00004 35.739 8 35.7393 8.00004 35.7388C8.00004 35.7641 8.0104 36.0767 8.68485 36.6314C9.34546 37.1746 10.4222 37.7531 11.9291 38.2772C14.9242 39.319 19.1919 40 24 40C28.8081 40 33.0758 39.319 36.0709 38.2772C37.5778 37.7531 38.6545 37.1746 39.3151 36.6314C39.9006 36.1499 39.9857 35.8511 39.998 35.764ZM4.95178 32.7688L21.4543 6.30267C22.6288 4.4191 25.3712 4.41909 26.5457 6.30267L43.0534 32.777C43.0709 32.8052 43.0878 32.8338 43.104 32.8629L41.3563 33.8352C43.104 32.8629 43.1038 32.8626 43.104 32.8629L43.1051 32.865L43.1065 32.8675L43.1101 32.8739L43.1199 32.8918C43.1276 32.906 43.1377 32.9246 43.1497 32.9473C43.1738 32.9925 43.2062 33.0545 43.244 33.1299C43.319 33.2792 43.4196 33.489 43.5217 33.7317C43.6901 34.1321 44 34.9311 44 35.7391C44 37.4427 43.003 38.7775 41.8558 39.7209C40.6947 40.6757 39.1354 41.4464 37.385 42.0552C33.8654 43.2794 29.133 44 24 44C18.867 44 14.1346 43.2794 10.615 42.0552C8.86463 41.4464 7.30529 40.6757 6.14419 39.7209C4.99695 38.7775 3.99999 37.4427 3.99999 35.7391C3.99999 34.8725 4.29264 34.0922 4.49321 33.6393C4.60375 33.3898 4.71348 33.1804 4.79687 33.0311C4.83898 32.9556 4.87547 32.8935 4.9035 32.8471C4.91754 32.8238 4.92954 32.8043 4.93916 32.7889L4.94662 32.777L4.95178 32.7688ZM35.9868 29.004L24 9.77997L12.0131 29.004C12.4661 28.8609 12.9179 28.7342 13.3617 28.6282C16.4281 27.8961 20.0901 27.4783 24 27.4783C27.9099 27.4783 31.5719 27.8961 34.6383 28.6282C35.082 28.7342 35.5339 28.8609 35.9868 29.004Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Kibo Studio</h2>
+</div>
+<div class="flex flex-1 justify-end gap-2">
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+<button class="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+<div class="ml-2 size-10 rounded-full bg-cover bg-center bg-no-repeat" data-alt="User avatar with a colorful gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAkLeUwOg3flmD-gJXPcBjQpmoAErtrbvEYnYcs6GXXubtDNTBrt91QiPd8a7--1v0iWmfZPgOmXtLY-pFMupG3Rvl3lDX40Oj00Gl4jCRu27GNDaazYPJ8NvIqJXpbsPTXL-Oc2s7Jnpdu-NwHLlB7rZKRMrirhMxk8F4YVEu1PL7px0sGF9Lu63qSvLr0geL4-aOhS4i5UCWsqEiNWn8AYY6iXg1hcO5DOtiuBOlBR2U385fJCdd2a3OGaYMbJ-68tufIrrQlVVU");'></div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<aside class="flex w-64 shrink-0 flex-col justify-between border-r border-solid border-white/10 bg-[#112217] p-4">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="size-10 shrink-0 rounded-full bg-cover bg-center bg-no-repeat" data-alt="Workspace avatar with abstract logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDfKBt629tkMO3TcQzPUpNB8gsPWlLNCPlBV4ErllP51nwggyCo1-7m9MaU8WhKxXzm7ocAXmg8zo1C7e8VtBnPScJed1TEtOo0l6Ze4jpXLezfHtJ2zV8UxVBkdqr-nTG46iFo2McbI3yim81Yza_-m0UZv8RU8MIFLtnDqihvlLyFLcSiTjm1GMm2EvTYslUxvjSbKbn_QSgvCdqKhZR707-EVsiq5y57w-u-khD5iCrAHd2DbRWe1DZY1scNACMvnJPR1LxflxE");'></div>
+<div class="flex flex-col">
+<h1 class="text-base font-medium leading-normal text-white">My Workspace</h1>
+<p class="text-sm font-normal leading-normal text-white/60">Personal</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">description</span>
+<p class="text-sm font-medium leading-normal">PRDs</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-primary/20 px-3 py-2 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">lan</span>
+<p class="text-sm font-medium leading-normal">Architecture</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">upload</span>
+<p class="text-sm font-medium leading-normal">Deploy</p>
+</a>
+</nav>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">help_center</span>
+<p class="text-sm font-medium leading-normal">Help &amp; Feedback</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-white/80 transition-colors hover:bg-white/10 hover:text-white" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+</aside>
+<main class="relative grid flex-1 grid-cols-2 overflow-hidden">
+<div class="flex flex-col border-r border-solid border-white/10">
+<div class="border-b border-solid border-white/10 px-4 py-2">
+<h3 class="text-sm font-medium leading-tight text-white/80">PRD Editor</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-6">
+<h1 class="mb-4 text-3xl font-bold text-white">Health Check API Endpoint</h1>
+<p class="text-white/80">This document outlines the requirements for a new health check API endpoint. This endpoint will provide a simple way to verify the operational status of the application and its core dependencies, such as the database and external services.</p>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="border-b border-solid border-white/10 px-4 py-2">
+<h3 class="text-sm font-medium leading-tight text-white/80">Live Architecture Preview</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-4">
+<ul class="space-y-1 text-sm text-white/70">
+<li>src/</li>
+<li class="pl-4">app.module.ts</li>
+<li class="pl-4">main.ts</li>
+<li class="pl-4">health/</li>
+<li class="cursor-pointer rounded-lg bg-primary/30 py-1 pl-8 text-primary">health.ts</li>
+<li class="pl-8">health.controller.spec.ts</li>
+</ul>
+</div>
+</div>
+</main>
+</div>
+<div class="absolute inset-0 z-10 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+<div class="flex h-[90vh] w-[90vw] max-w-4xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1F2937]">
+<header class="flex shrink-0 items-center justify-between border-b border-white/10 p-4">
+<h3 class="text-lg font-bold leading-tight tracking-[-0.015em] text-white">health.ts</h3>
+<button class="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+<span class="material-symbols-outlined text-xl">close</span>
+</button>
+</header>
+<div class="flex-1 overflow-y-auto p-4">
+<pre class="text-sm"><code class="language-typescript text-white/90">
+<span class="text-purple-400">import</span> { Controller, Get } <span class="text-purple-400">from</span> <span class="text-green-400">'@nestjs/common'</span>;
+<span class="text-purple-400">import</span> {
+  HealthCheck,
+  HealthCheckService,
+  HttpHealthIndicator,
+  TypeOrmHealthIndicator,
+} <span class="text-purple-400">from</span> <span class="text-green-400">'@nestjs/terminus'</span>;
+@<span class="text-yellow-400">Controller</span>(<span class="text-green-400">'health'</span>)
+<span class="text-purple-400">export</span> <span class="text-purple-400">class</span> <span class="text-blue-400">HealthController</span> {
+  <span class="text-purple-400">constructor</span>(
+    <span class="text-purple-400">private readonly</span> health: <span class="text-blue-400">HealthCheckService</span>,
+    <span class="text-purple-400">private readonly</span> http: <span class="text-blue-400">HttpHealthIndicator</span>,
+    <span class="text-purple-400">private readonly</span> db: <span class="text-blue-400">TypeOrmHealthIndicator</span>,
+  ) {}
+  @<span class="text-yellow-400">Get</span>()
+  @<span class="text-yellow-400">HealthCheck</span>()
+  <span class="text-yellow-400">check</span>() {
+    <span class="text-purple-400">return</span> <span class="text-purple-400">this</span>.health.<span class="text-yellow-400">check</span>([
+      () <span class="text-purple-400">=&gt;</span> <span class="text-purple-400">this</span>.http.<span class="text-yellow-400">pingCheck</span>(<span class="text-green-400">'nestjs-docs'</span>, <span class="text-green-400">'https://docs.nestjs.com'</span>),
+      () <span class="text-purple-400">=&gt;</span> <span class="text-purple-400">this</span>.db.<span class="text-yellow-400">pingCheck</span>(<span class="text-green-400">'database'</span>),
+    ]);
+  }
+}
+                    </code></pre>
+</div>
+<div class="shrink-0 border-t border-white/10 bg-[#111827]/50 p-4">
+<div class="flex items-start gap-3">
+<div class="mt-2.5 size-10 shrink-0 rounded-full bg-cover bg-center bg-no-repeat" data-alt="User avatar with colorful gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3pNFfXbpbUOx0QrSa11tG7EfNX_N7YiNOzXVDSiD2rUrMYhhk_z36Y13e7wkj9LkrJ0D63kWJdFSTHf9ciatwECJ0XymXu3ux3R29M6hNniu4YfRighInvnGA9WWuOgppwhQ0Uf4hD7QWW5DIkMxzV8JWT6Z02iepst_D3dvp22wUjIjN7yc2etyeHQ986wI362uQv-qr-nhtm01kiXcdxycSDg-41yVE4L8zgTQ-2IA2mFE3U8AkQeUjTwa-ngZv8dGr9h7ktd8");'></div>
+<div class="flex min-w-0 flex-1 flex-col rounded-lg border border-white/20 bg-[#1F2937] focus-within:border-primary">
+<label class="sr-only" for="comment-textarea">Drop a comment for the agent</label>
+<textarea class="min-h-[60px] w-full resize-none border-0 bg-transparent p-3 text-base text-white/90 placeholder:text-white/50 focus:ring-0" id="comment-textarea" placeholder="Drop a comment for the agent... e.g., 'Refactor this function to be asynchronous...'"></textarea>
+<div class="flex items-center justify-between p-2">
+<button class="flex h-9 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg border border-white/30 bg-transparent px-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10">
+<span class="material-symbols-outlined text-base">reviews</span>
+<span class="truncate">Request Review</span>
+</button>
+<button class="flex h-9 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-4 text-sm font-medium text-background-dark transition-opacity hover:opacity-90">
+<span class="truncate">Submit Comment</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

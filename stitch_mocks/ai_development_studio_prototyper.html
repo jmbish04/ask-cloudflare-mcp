@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Development Studio Prototyper</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,0" rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+    <script>
+        // A single config to cover all screens' needs
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#258cf4", // Default primary, can be overridden by specific screen styles if needed
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#16222d",
+                        "paper-dark": "#111111",
+                        "sidebar-dark": "#1C1C1C",
+                        "text-main-dark": "#E5E5E5",
+                        "text-secondary-dark": "#90adcb",
+                        "border-dark": "#223649",
+                        "code-keyword": "#c678dd",
+                        "code-class": "#e5c07b",
+                        "code-function": "#61afef",
+                        "code-string": "#98c379",
+                        "code-comment": "#5c6370",
+                        "code-property": "#d19a66",
+                        "code-punctuation": "#abb2bf",
+                        "slate": {
+                            "800": "#1c2a3a",
+                            "700": "#2c3e50",
+                            "600": "#4a5f78",
+                            "500": "#6b819e",
+                            "400": "#90adcb",
+                            "300": "#c0d0e3",
+                        },
+                        "diff-add": "rgba(42, 168, 106, 0.2)",
+                        "diff-add-line": "rgba(42, 168, 106, 0.4)",
+                        "diff-del": "rgba(239, 68, 68, 0.2)",
+                        "diff-del-line": "rgba(239, 68, 68, 0.4)",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "serif": ["Lora", "serif"],
+                        "mono": ["Fira Code", "JetBrains Mono", "Roboto Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 10px rgba(37, 140, 244, 0.4)' },
+                            '50%': { boxShadow: '0 0 20px rgba(37, 140, 244, 0.8)' },
+                        },
+                    },
+                    animation: {
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                    }
+                },
+            },
+        };
+    </script>
+</head>
+<body class="bg-background-dark">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+        // Helper component to navigate between all screens
+        const ScreenNavigator = () => {
+            const screens = [
+                { id: "22c691d9c7d74b67998f375c61ba8ed0", path: "/22c691d9" },
+                { id: "2410b0156778481daf01727e039babd6", path: "/2410b015" },
+                { id: "29be9eeb292545a0af18f27ef67d31bf", path: "/29be9eeb" },
+                { id: "2fe33f1802a547048fac5821ab64128d", path: "/2fe33f18" },
+                { id: "3cb53076bea0456e9fa734d1e12a4b1c", path: "/3cb53076" },
+                { id: "480963e19abf49739bd521a777a50cee", path: "/480963e1" },
+                { id: "4a55fcbcff6f44e89e3e7a2a51175d83", path: "/4a55fcbc" },
+                { id: "4e755d1bb6cc427ea807ebc2b6306bb2", path: "/4e755d1b" },
+                { id: "736b929f15c94cbcba8fd423ac1af3a9", path: "/736b929f" },
+                { id: "826bb0560325442dbad9522df29e0dc0", path: "/826bb056" },
+                { id: "8679652b15bb43feb1c295ad6e07437f", path: "/8679652b" },
+                { id: "932016e21018459ba4b110699d17dd7f", path: "/932016e2" },
+                { id: "94031033d2f5460593858fc9898bad21", path: "/94031033" },
+                { id: "96fcfc22f3aa4a7ca20226e5592491a2", path: "/96fcfc22" },
+                { id: "9a37ee2670f2453781fbd8a58aae083c", path: "/9a37ee26" },
+                { id: "a033be69c5ce49828e0d7aa5b947ac8c", path: "/a033be69" },
+                { id: "af9825a751ea44c1a0b6be5a68e01e25", path: "/af9825a7" },
+                { id: "b3da19728e904557adfdc7e6719b9d78", path: "/b3da1972" },
+                { id: "b7431628ad474763b291572f7eefdbc0", path: "/b7431628" },
+                { id: "c051ec4c700041aea0459b07faa4eb10", path: "/c051ec4c" },
+                { id: "c6b815a6168949deb5dce4525aaf4cef", path: "/c6b815a6" },
+                { id: "ca7ba637eb4d4117921c70eb9a0adb08", path: "/ca7ba637" },
+                { id: "cbb92a31a8e94a6fa1e136cc3490ccd2", path: "/cbb92a31" },
+                { id: "d840b32777a7445cb3dcbb087c7711be", path: "/d840b327" },
+                { id: "e162dc8768d24f76bd4a80e439960f56", path: "/e162dc87" },
+                { id: "f182e2df87734988ab0f2a1009b44d7e", path: "/f182e2df" },
+                { id: "f8476617d8da4545b86806247fcf94ac", path: "/f8476617" },
+                { id: "f92545e9e4504b9f8110d25dd3f7268a", path: "/f92545e9" },
+                { id: "fc5da9b784c7487eb797de4ba34d477f", path: "/fc5da9b7" },
+            ];
+
+            return (
+                <div style={{ position: 'fixed', bottom: '10px', right: '10px', backgroundColor: 'rgba(0,0,0,0.7)', padding: '10px', borderRadius: '5px', zIndex: 1000, maxHeight: '200px', overflowY: 'auto' }}>
+                    <h4 style={{ color: 'white', margin: 0, paddingBottom: '10px', fontSize: '12px', borderBottom: '1px solid #555' }}>Screen Navigator</h4>
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                        <li><Link to="/" style={{ color: 'lightblue', textDecoration: 'none', fontSize: '12px' }}>Home (Select Screen)</Link></li>
+                        {screens.map(screen => (
+                            <li key={screen.id}>
+                                <Link to={screen.path} style={{ color: 'lightblue', textDecoration: 'none', fontSize: '12px' }}>{screen.id.substring(0,8)}</Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            );
+        };
+
+        const HomeSelector = () => {
+            return (
+                <div className="bg-background-dark text-white min-h-screen p-8 font-display">
+                    <h1 className="text-3xl font-bold mb-6">AI Development Studio Prototype</h1>
+                    <p className="mb-8 text-gray-400">Select a screen to view. Use the navigator in the bottom right to switch between screens.</p>
+                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                        <Link to="/22c691d9" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">22c691d9</Link>
+                        <Link to="/2410b015" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">2410b015</Link>
+                        <Link to="/29be9eeb" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">29be9eeb</Link>
+                        <Link to="/2fe33f18" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">2fe33f18</Link>
+                        <Link to="/3cb53076" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">3cb53076</Link>
+                        <Link to="/480963e1" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">480963e1</Link>
+                        <Link to="/4a55fcbc" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">4a55fcbc</Link>
+                        <Link to="/4e755d1b" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">4e755d1b</Link>
+                        <Link to="/736b929f" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">736b929f</Link>
+                        <Link to="/826bb056" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">826bb056</Link>
+                        <Link to="/8679652b" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">8679652b</Link>
+                        <Link to="/932016e2" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">932016e2</Link>
+                        <Link to="/94031033" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">94031033</Link>
+                        <Link to="/96fcfc22" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">96fcfc22</Link>
+                        <Link to="/9a37ee26" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">9a37ee26</Link>
+                        <Link to="/a033be69" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">a033be69</Link>
+                        <Link to="/af9825a7" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">af9825a7</Link>
+                        <Link to="/b3da1972" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">b3da1972</Link>
+                        <Link to="/b7431628" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">b7431628</Link>
+                        <Link to="/c051ec4c" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">c051ec4c</Link>
+                        <Link to="/c6b815a6" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">c6b815a6</Link>
+                        <Link to="/ca7ba637" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">ca7ba637</Link>
+                        <Link to="/cbb92a31" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">cbb92a31</Link>
+                        <Link to="/d840b327" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">d840b327</Link>
+                        <Link to="/e162dc87" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">e162dc87</Link>
+                        <Link to="/f182e2df" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">f182e2df</Link>
+                        <Link to="/f8476617" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">f8476617</Link>
+                        <Link to="/f92545e9" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">f92545e9</Link>
+                        <Link to="/fc5da9b7" className="block p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition">fc5da9b7</Link>
+                    </div>
+                </div>
+            );
+        };
+
+        const Screen22c691d9 = () => {
+            return (
+                <div className="bg-background-dark font-display text-white" style={{ '--tw-bg-opacity': 1, backgroundColor: 'rgba(16, 34, 22, var(--tw-bg-opacity))', '--primary': '#13ec5b', '--background-dark': '#102216' }}>
+                    <div className="flex h-screen w-full">
+                        <aside className="flex h-full w-64 flex-col justify-between border-r border-white/10 bg-[#111827] p-4">
+                            <div className="flex flex-col gap-4">
+                                <div className="flex items-center gap-3 px-2">
+                                    <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style={{ backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZ2yfUSzRvwkslNsw_Kc3voutZTlOhDltdtxXCcV77HnnHKOpK42gPbAWRlUC2tJ0U3bYHgReXpXZbL1oUsOFJpVxKIeaKoMr8N2C9vUvJbbqBBoPngJxfrqxUn8i12xfIvK2QxMmiD8JrP3yZ4tEia-SGXFoXXezkLDODZrIfTlgyBZqE50CopOB8D7vGuxMcFvzKYHeccggfW8QU1jRHiKL6-OUvIB7ab_g6iXOUITOZL2iCay4ALkhKiWl4nNX2mIjwR-V50C8")` }}></div>
+                                    <div className="flex flex-col">
+                                        <h1 className="text-white text-base font-medium leading-normal">Kibo</h1>
+                                        <p className="text-white/60 text-sm font-normal leading-normal">user@email.com</p>
+                                    </div>
+                                </div>
+                                <nav className="flex flex-col gap-2 mt-4">
+                                    <Link className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" to="/"><span className="material-symbols-outlined text-2xl">grid_view</span><p className="text-sm font-medium leading-normal">Dashboard</p></Link>
+                                    <Link className="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20 text-primary" to="/"><span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>folder</span><p className="text-sm font-medium leading-normal">Projects</p></Link>
+                                    <Link className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" to="/"><span className="material-symbols-outlined text-2xl">table</span><p className="text-sm font-medium leading-normal">Templates</p></Link>
+                                    <Link className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" to="/"><span className="material-symbols-outlined text-2xl">toggle_on</span><p className="text-sm font-medium leading-normal">Settings</p></Link>
+                                </nav>
+                            </div>
+                            <div className="flex flex-col gap-1">
+                                <Link className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" to="/"><span className="material-symbols-outlined text-2xl">help</span><p className="text-sm font-medium leading-normal">Help</p></Link>
+                                <Link className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/5 rounded-lg" to="/"><span className="material-symbols-outlined text-2xl">logout</span><p className="text-sm font-medium leading-normal">Logout</p></Link>
+                            </div>
+                        </aside>
+                        <main className="flex flex-1 flex-col overflow-hidden">
+                            <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 py-3 bg-[#111827]">
+                                <div className="flex items-center gap-4 text-white">
+                                    <div className="size-5 text-primary">
+                                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path clipRule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fillRule="evenodd"></path></svg>
+                                    </div>
+                                    <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em]">PRD & Architecture Studio</h2>
+                                </div>
+                                <div className="flex flex-1 items-center justify-end gap-2">
+                                    <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-white/10 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/20"><span className="truncate">Save</span></button>
+                                    <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-white/10 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-white/20"><span className="material-symbols-outlined text-xl">play_arrow</span></button>
+                                    <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-white/10 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-white/20"><span className="material-symbols-outlined text-xl">notifications</span></button>
+                                    <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ml-2" style={{ backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3O3k997_5_6MfeHWvLWpyI5KgigdbzCCEqqcU02uj1jhN5bZcg_a536Y9Sk0boUWixAcsjKd-cWmU0BzZ3frmB2NXMxmsyr1PT1GIvGygXHNc_YzsbJUYAfmOacSeaWn3ZkQ37Pt4CMldn8QJZIYS9DvGfBUFTgLE2Egsx6Gr47ZQAS6lTFhYhQNRCYAMJvBiRG2QoNdFjn8ow_tM8Gle3jPYFYlyZTZOPaH53n7KDFMNu3QgpfcpfslFxCejzGpzv_6t0IF9ofo")` }}></div>
+                                </div>
+                            </header>
+                            <div className="relative flex flex-1 overflow-hidden">
+                                <div className="grid grid-cols-2 flex-1 gap-px bg-white/10">
+                                    <div className="flex flex-col bg-[#1F2937] p-6 overflow-y-auto">
+                                        <div className="flex flex-wrap justify-between gap-3 mb-6">
+                                            <div className="flex flex-col gap-1">
+                                                <p className="text-white tracking-tight text-3xl font-bold leading-tight">PRD: Vector Search Service</p>
+                                                <p className="text-white/60 text-sm font-normal leading-normal">Editing</p>
+                                            </div>
+                                            <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-white/10 text-white text-sm font-medium leading-normal hover:bg-white/20"><span className="truncate">Share</span></button>
+                                        </div>
+                                        <div className="prose prose-invert max-w-none text-white/90 leading-relaxed text-lg">
+                                            <p>The service will ingest PDF documents and store embeddings.</p>
+                                            <div className="relative">
+                                                <p className="bg-primary/20 text-primary p-4 rounded-lg">We will use Cloudflare Vectorize for storage and Workers AI for embedding generation.</p>
+                                                <div className="absolute -bottom-2 translate-y-full w-full max-w-xl left-0 z-10">
+                                                    <div className="flex flex-col gap-4 rounded-lg bg-[#2d3748] p-4 shadow-2xl border border-white/10">
+                                                        <div className="flex flex-col gap-2">
+                                                            <h3 className="text-base font-bold text-white">AI Suggestion</h3>
+                                                            <p className="text-sm text-white/80">This change introduces a robust, serverless stack for handling vector embeddings, leveraging integrated services for optimal performance and scalability. <a className="text-primary hover:underline text-sm font-medium" href="#">Learn more</a></p>
+                                                        </div>
+                                                        <div className="flex items-center gap-2">
+                                                            <button className="flex flex-1 items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-md h-9 px-3 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90"><span className="material-symbols-outlined text-lg">check_circle</span><span className="truncate">Approve</span></button>
+                                                            <button className="flex flex-1 items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-md h-9 px-3 bg-white/10 text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-white/20"><span className="material-symbols-outlined text-lg">cancel</span><span className="truncate">Reject</span></button>
+                                                        </div>
+                                                        <div className="flex flex-col gap-2">
+                                                            <label className="text-sm font-medium text-white/80" htmlFor="comment">Comment</label>
+                                                            <div className="flex items-center gap-2">
+                                                                <input className="block w-full rounded-md border-0 bg-white/5 py-2 px-3 text-white placeholder:text-white/40 ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-primary/80 sm:text-sm sm:leading-6" id="comment" placeholder="Add a comment..." type="text" />
+                                                                <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-md h-9 bg-white/20 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-3 hover:bg-white/30"><span className="material-symbols-outlined text-lg">send</span></button>
+                                                            </div>
+                                                        </div>
+                                                        <div className="border-t border-white/10 pt-4 mt-2">
+                                                            <h4 className="text-sm font-bold text-white mb-3">History</h4>
+                                                            <div className="flex flex-col gap-4 text-sm">
+                                                                <div className="flex items-start gap-3">
+                                                                    <div className="flex-shrink-0 size-5 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mt-0.5"><span className="material-symbols-outlined text-sm">auto_awesome</span></div>
+                                                                    <div className="flex-1"><p className="text-white/80"><span className="font-semibold text-white">AI Agent</span> proposed "Use R2 for storage and a custom model for embeddings."</p><p className="text-xs text-white/50">2 days ago</p></div>
+                                                                </div>
+                                                                <div className="flex items-start gap-3">
+                                                                    <div className="flex-shrink-0 size-5 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center mt-0.5"><span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>person</span></div>
+                                                                    <div className="flex-1"><p className="text-white/80"><span className="font-semibold text-white">You</span> rejected the proposal.</p><p className="text-xs text-white/50">1 day ago</p></div>
+                                                                </div>
+                                                                <div className="flex items-start gap-3">
+                                                                    <div className="flex-shrink-0 size-5 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mt-0.5"><span className="material-symbols-outlined text-sm">auto_awesome</span></div>
+                                                                    <div className="flex-1"><p className="text-white/80"><span className="font-semibold text-white">AI Agent</span> proposed "Use D1 for storage and Workers AI for embeddings."</p><p className="text-xs text-white/50">4 hours ago</p></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col bg-[#1F2937] overflow-y-auto">
+                                        <div className="flex flex-col h-1/2 p-6 border-b border-white/10">
+                                            <p className="text-white text-lg font-semibold mb-4">AI Chat</p>
+                                            <div className="flex flex-col gap-4 text-sm">
+                                                <div className="flex justify-end"><p className="bg-blue-600/30 text-blue-300 rounded-lg p-3 max-w-sm">Make sure every module has health checks.</p></div>
+                                                <details className="group">
+                                                    <summary className="flex items-center gap-2 cursor-pointer text-white/60 hover:text-white"><span className="material-symbols-outlined text-lg transform transition-transform group-open:rotate-90">chevron_right</span><span className="font-medium">Agent Reasoning</span></summary>
+                                                    <div className="mt-2 ml-4 pl-4 border-l-2 border-blue-500/50"><p className="text-white/80 p-3 bg-white/5 rounded-lg">Reading ask-cloudflare-mcp standards... Enforcing health.ts pattern.</p></div>
+                                                </details>
+                                                <div><p className="bg-white/10 text-white rounded-lg p-3 max-w-sm">I've updated the Architecture section and am generating the folder structure now.</p></div>
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-col h-1/2 p-6">
+                                            <p className="text-white text-lg font-semibold mb-4">Live Architecture Preview</p>
+                                            <div className="font-mono text-sm text-white/80 space-y-1">
+                                                <div className="flex items-center gap-2"><span className="material-symbols-outlined text-base text-yellow-400">folder</span><span>src/</span></div>
+                                                <div className="pl-4 flex items-center gap-2"><span>├──</span><span className="material-symbols-outlined text-base text-yellow-400">folder</span><span>ai/</span></div>
+                                                <div className="pl-10 flex items-center gap-2"><span>│ ├──</span><span className="material-symbols-outlined text-base text-blue-400">description</span><span>gemini.ts</span></div>
+                                                <div className="pl-10 flex items-center gap-2"><span>│ └──</span><span className="material-symbols-outlined text-base text-blue-400">description</span><span>health.ts</span><span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-background-dark">New</span></div>
+                                                <div className="pl-4 flex items-center gap-2"><span>├──</span><span className="material-symbols-outlined text-base text-yellow-400">folder</span><span>db/</span></div>
+                                                <div className="pl-10 flex items-center gap-2"><span>│ ├──</span><span className="material-symbols-outlined text-base text-blue-400">description</span><span>schema.ts</span></div>
+                                                <div className="pl-10 flex items-center gap-2"><span>│ └──</span><span className="material-symbols-outlined text-base text-blue-400">description</span><span>health.ts</span><span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-background-dark">New</span></div>
+                                                <div className="pl-4 flex items-center gap-2"><span>├──</span><span className="material-symbols-outlined text-base text-blue-400">description</span><span>index.ts</span></div>
+                                                <div className="pl-4 flex items-center gap-2"><span>└──</span><span className="material-symbols-outlined text-base text-blue-400">description</span><span>AGENTS.md</span><span className="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500 text-white">Updated</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 bg-[#2d3748] text-white/80 text-xs px-3 py-1.5 rounded-full border border-white/10 shadow-lg">
+                                    <svg className="animate-spin h-4 w-4 text-blue-400" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path></svg>
+                                    <span>Syncing Requirements to Code...</span>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            )
+        };
+        const Screen2410b015 = () => {
+            return (
+                <div className="bg-background-dark font-display" style={{ '--primary': '#258cf4', '--background-dark': '#101922' }}>
+                    <div className="relative flex min-h-screen w-full flex-col items-center">
+                        <div className="w-full max-w-4xl px-4 py-8">
+                            <header className="flex items-center justify-between whitespace-nowrap border-b border-white/10 pb-4">
+                                <div className="flex items-center gap-4 text-white">
+                                    <div className="size-6 text-primary"><svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path></svg></div>
+                                    <h1 className="text-white text-xl font-bold tracking-tight">The Feed</h1>
+                                </div>
+                                <div className="flex items-center gap-4">
+                                    <button className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-wide hover:bg-primary/90 transition-colors"><span className="truncate">+ New Agent</span></button>
+                                    <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style={{ backgroundImage: `url("https://lh3.googleusercontent.com/aida-public/AB6AXuD73EkwtMlr6r-3TuSO018BMkm22phJ_0W7oZ9-KWxFZGIb6k7RWk6rRDCk5nGi6sLiYK2BwgZQqIxxy1i3_sw-g13F9zpMbQGuTxpv4i8Q_EVfO_MxxWlhU7-QlxzRTtlgnnOpasxgG6LdSxsBk1TOCSNmVcXcJD07ztHj62lW6YaA0UDkaw9ViYJr_SVkAjA3HT20C_lC8bexOGfYUuAKJIF31GxlWGJuVpYOR8D0t_AqGyDwzTaB6qfg7pD2IXpVTAM_JjikV30")` }}></div>
+                                </div>
+                            </header>
+                            <main className="mt-6 flex flex-col gap-6">
+                                <div className="flex flex-col sm:flex-row gap-4">
+                                    <div className="flex-grow">
+                                        <label className="flex flex-col min-w-40 h-12 w-full">
+                                            <div className="flex w-full flex-1 items-stretch rounded-lg h-full bg-[#1f2937]">
+                                                <div className="text-gray-400 flex items-center justify-center pl-4"><span className="material-symbols-outlined text-2xl">search</span></div>
+                                                <input className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-gray-400 px-4 pl-2 text-base" placeholder="Search by task or agent..." />
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div className="flex items-center gap-2 overflow-x-auto pb-2">
+                                        <button className="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/20 hover:bg-primary/30 text-primary px-4 transition-colors"><p className="text-sm font-medium">All</p></button>
+                                        <button className="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#1f2937] hover:bg-white/10 text-white px-4 transition-colors"><p className="text-sm font-medium">Active</p></button>
+                                        <button className="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#1f2937] hover:bg-white/10 text-white px-4 transition-colors"><p className="text-sm font-medium">Waiting for Approval</p></button>
+                                        <button className="flex h-12 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#1f2937] hover:bg-white/10 text-white px-4 transition-colors"><p className="text-sm font-medium">Completed</p></button>
+                                    </div>
+                                </div>
+                                <div className="flex flex-col gap-4">
+                                    <div className="flex cursor-pointer items-center gap-4 rounded-lg bg-[#1f2937] px-5 py-4 min-h-[88px] justify-between transition-all hover:ring-2 hover:ring-primary/50">
+                                        <div className="flex items-center gap-4 w-full">
+                                            <div className="text-white flex items-center justify-center rounded-lg bg-gray-700 shrink-0 size-12"><span className="material-symbols-outlined text-3xl">engineering</span></div>
+                                            <div className="flex flex-col justify-center flex-grow">
+                                                <p className="text-white text-base font-medium">Fix: Syntax Error in worker.ts</p>
+                                                <div className="flex items-center gap-2 mt-1">
+                                                    <div className="flex items-center gap-1.5 rounded-full bg-primary/20 px-2.5 py-0.5">
+                                                        <div className="size-2 rounded-full bg-primary"></div><p className="text-primary text-xs font-medium">Waiting for Approval</p>
+                                                    </div><p className="text-gray-400 text-xs">·</p><p className="text-gray-400 text-xs font-normal">2m ago</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="shrink-0 text-gray-500"><span className="material-symbols-outlined">chevron_right</span></div>
+                                    </div>
+                                    <div className="flex cursor-pointer items-center gap-4 rounded-lg bg-[#1f2937] px-5 py-4 min-h-[88px] justify-between transition-all hover:ring-2 hover:ring-primary/50">
+                                        <div className="flex items-center gap-4 w-full">
+                                            <div className="text-white flex items-center justify-center rounded-lg bg-gray-700 shrink-0 size-12"><span className="material-symbols-outlined text-3xl">search</span></div>
+                                            <div className="flex flex-col justify-center flex-grow">
+                                                <p className="text-white text-base font-medium">Research: Best practices for React state management</p>
+                                                <div className="flex items-center gap-2 mt-1">
+                                                    <div className="flex items-center gap-1.5 rounded-full bg-blue-500/20 px-2.5 py-0.5">
+                                                        <div className="size-2 rounded-full bg-blue-500 animate-pulse"></div><p className="text-blue-400 text-xs font-medium">In Progress</p>
+                                                    </div><p className="text-gray-400 text-xs">·</p><p className="text-gray-400 text-xs font-normal">15m ago</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="shrink-0 text-gray-500"><span className="material-symbols-outlined">chevron_right</span></div>
+                                    </div>
+                                    <div className="flex cursor-pointer items-center gap-4 rounded-lg bg-[#1f2937] px-5 py-4 min-h-[88px] justify-between transition-all hover:ring-2 hover:ring-primary/50">
+                                        <div className="flex items-center gap-4 w-full">
+                                            <div className="text-white flex items-center justify-center rounded-lg bg-gray-700 shrink-0 size-12"><span className="material-symbols-outlined text-3xl">task_alt</span></div>
+                                            <div className="flex flex-col justify-center flex-grow">
+                                                <p className="text-white text-base font-medium">Refactor: User authentication flow</p>
+                                                <div className="flex items-center gap-2 mt-1">
+                                                    <div className="flex items-center gap-1.5 rounded-full bg-green-500/20 px-2.5 py-0.5">
+                                                        <div className="size-2 rounded-full bg-green-500"></div><p className="text-green-400 text-xs font-medium">Completed</p>
+                                                    </div><p className="text-gray-400 text-xs">·</p><p className="text-gray-400 text-xs font-normal">1h ago</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="shrink-0 text-gray-500"><span className="material-symbols-outlined">chevron_right</span></div>
+                                    </div>
+                                    <div className="flex cursor-pointer items-center gap-4 rounded-lg bg-[#1f2937] px-5 py-4 min-h-[88px] justify-between transition-all hover:ring-2 hover:ring-primary/50">
+                                        <div className="flex items-center gap-4 w-full">
+                                            <div className="text-white flex items-center justify-center rounded-lg bg-gray-700 shrink-0 size-12"><span className="material-symbols-outlined text-3xl">code</span></div>
+                                            <div className="flex flex-col justify-center flex-grow">
+                                                <p className="text-white text-base font-medium">Implement: New caching layer with Redis</p>
+                                                <div className="flex items-center gap-2 mt-1">
+                                                    <div className="flex items-center gap-1.5 rounded-full bg-blue-500/20 px-2.5 py-0.5">
+                                                        <div className="size-2 rounded-full bg-blue-500 animate-pulse"></div><p className="text-blue-400 text-xs font-medium">In Progress</p>
+                                                    </div><p className="text-gray-400 text-xs">·</p><p className="text-gray-400 text-xs font-normal">3h ago</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="shrink-0 text-gray-500"><span className="material-symbols-outlined">chevron_right</span></div>
+                                    </div>
+                                    <div className="flex cursor-pointer items-center gap-4 rounded-lg bg-[#1f2937] px-5 py-4 min-h-[88px] justify-between transition-all hover:ring-2 hover:ring-primary/50">
+                                        <div className="flex items-center gap-4 w-full">
+                                            <div className="text-white flex items-center justify-center rounded-lg bg-gray-700 shrink-0 size-12"><span className="material-symbols-outlined text-3xl">description</span></div>
+                                            <div className="flex flex-col justify-center flex-grow">
+                                                <p className="text-white text-base font-medium">Generate: API documentation for v2 endpoints</p>
+                                                <div className="flex items-center gap-2 mt-1">
+                                                    <div className="flex items-center gap-1.5 rounded-full bg-green-500/20 px-2.5 py-0.5">
+                                                        <div className="size-2 rounded-full bg-green-500"></div><p className="text-green-400 text-xs font-medium">Completed</p>
+                                                    </div><p className="text-gray-400 text-xs">·</p><p className="text-gray-400 text-xs font-normal">8h ago</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="shrink-0 text-gray-500"><span className="material-symbols-outlined">chevron_right</span></div>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+                </div>
+            )
+        };
+        const Screen29be9eeb = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 29be9eeb not implemented</div>
+        };
+        const Screen2fe33f18 = () => {
+            const [isModalOpen, setIsModalOpen] = useState(true);
+            return (
+                <div className="font-display bg-background-dark antialiased" style={{ '--primary': '#13ec5b', '--background-dark': '#102216' }}>
+                    <div className="relative flex h-screen w-full flex-col overflow-hidden">
+                        <header className="flex shrink-0 items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 py-3">
+                            {/* ... Header Content ... */}
+                        </header>
+                        <div className="flex flex-1 overflow-hidden">
+                            {/* ... Main Content ... */}
+                        </div>
+                        {isModalOpen && (
+                        <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+                            <div className="flex h-[90vh] w-[90vw] max-w-4xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1F2937]">
+                                <header className="flex shrink-0 items-center justify-between border-b border-white/10 p-4">
+                                    <h3 className="text-lg font-bold leading-tight tracking-[-0.015em] text-white">health.ts</h3>
+                                    <button onClick={() => setIsModalOpen(false)} className="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+                                        <span className="material-symbols-outlined text-xl">close</span>
+                                    </button>
+                                </header>
+                                {/* ... Modal Content ... */}
+                            </div>
+                        </div>
+                        )}
+                    </div>
+                </div>
+            )
+        };
+        const Screen3cb53076 = () => {
+             return (
+                <div className="font-display bg-background-dark" style={{ '--primary': '#258cf4', '--background-dark': '#101922' }}>
+                    <div className="relative flex min-h-screen w-full flex-col items-center justify-center p-4" style={{ backgroundColor: '#111827' }}>
+                        <div className="relative w-full max-w-md rounded-xl bg-[#1F2937] p-8 shadow-2xl">
+                            <button className="absolute top-4 right-4 text-gray-500 hover:text-white transition-colors">
+                                <span className="material-symbols-outlined !text-2xl" style={{fontVariationSettings: "'FILL' 0"}}>close</span>
+                            </button>
+                            <div className="flex flex-col items-center">
+                                <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary mb-6">
+                                    <span className="material-symbols-outlined !text-5xl text-white">check</span>
+                                </div>
+                                <h1 className="text-white tracking-light text-[32px] font-bold leading-tight text-center pb-3 pt-2">Success!</h1>
+                                <p className="text-gray-300 text-base font-normal leading-normal pb-8 pt-1 text-center">
+                                    The proposed changes have been successfully approved and merged. You can now view the updated item or return to your dashboard.
+                                </p>
+                                <div className="w-full space-y-3">
+                                    <button className="flex w-full min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] transition-colors hover:bg-primary/90">
+                                        <span className="truncate">Return to Dashboard</span>
+                                    </button>
+                                    <button className="flex w-full min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-[#2d3748] text-white text-base font-bold leading-normal tracking-[0.015em] transition-colors hover:bg-[#3a475b]">
+                                        <span className="truncate">View Details</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )
+        };
+        const Screen480963e1 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 480963e1 not implemented</div>
+        };
+        const Screen4a55fcbc = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 4a55fcbc not implemented</div>
+        };
+        const Screen4e755d1b = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 4e755d1b not implemented</div>
+        };
+        const Screen736b929f = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 736b929f not implemented</div>
+        };
+        const Screen826bb056 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 826bb056 not implemented</div>
+        };
+        const Screen8679652b = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 8679652b not implemented</div>
+        };
+        const Screen932016e2 = () => {
+            const [isModalOpen, setIsModalOpen] = useState(true);
+            return (
+                <div className="font-display bg-background-dark antialiased" style={{ '--primary': '#13ec5b', '--background-dark': '#102216' }}>
+                    <div className="relative flex h-screen w-full flex-col overflow-hidden">
+                        {/* ... background content ... */}
+                        {isModalOpen && (
+                        <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/60 backdrop-blur-sm">
+                            <div className="flex h-[90vh] w-[90vw] max-w-4xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1F2937]">
+                                <header className="flex shrink-0 items-center justify-between border-b border-white/10 p-4">
+                                    <h3 className="text-lg font-bold leading-tight tracking-[-0.015em] text-white">health.ts</h3>
+                                    <button onClick={() => setIsModalOpen(false)} className="flex h-8 w-8 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+                                        <span className="material-symbols-outlined text-xl">close</span>
+                                    </button>
+                                </header>
+                                {/* ... modal content ... */}
+                            </div>
+                        </div>
+                        )}
+                    </div>
+                </div>
+            )
+        };
+        const Screen94031033 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 94031033 not implemented</div>
+        };
+        const Screen96fcfc22 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 96fcfc22 not implemented</div>
+        };
+        const Screen9a37ee26 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen 9a37ee26 not implemented</div>
+        };
+        const Screena033be69 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen a033be69 not implemented</div>
+        };
+        const Screenaf9825a7 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen af9825a7 not implemented</div>
+        };
+        const Screenb3da1972 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen b3da1972 not implemented</div>
+        };
+        const Screenb7431628 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen b7431628 not implemented</div>
+        };
+        const Screenc051ec4c = () => {
+             const [isModalOpen, setIsModalOpen] = useState(true);
+            return (
+                <div className="bg-background-dark font-display text-text-main-dark" style={{'--primary': '#258cf4', '--background-dark': '#101922', '--paper-dark': '#111111', '--sidebar-dark': '#1C1C1C', '--text-main-dark': '#E5E5E5', '--text-secondary-dark': '#90adcb', '--border-dark': '#223649' }}>
+                    <div className="relative flex min-h-screen w-full flex-col">
+                        {/* ... background content ... */}
+                        {isModalOpen && (
+                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background-dark/80 backdrop-blur-sm p-4">
+                            <div className="relative flex flex-col w-full max-w-4xl h-[85vh] bg-sidebar-dark border border-border-dark rounded-xl shadow-2xl">
+                                <div className="flex items-center justify-between p-4 border-b border-border-dark flex-shrink-0">
+                                    <div className="flex items-center gap-3">
+                                        <span className="material-symbols-outlined text-xl text-primary">code</span>
+                                        <h3 className="text-lg font-bold text-white font-mono">durable-object-class.ts</h3>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                        <button className="flex items-center gap-2 min-w-[84px] max-w-[480px] cursor-pointer justify-center overflow-hidden rounded-lg h-9 px-3 bg-white/5 text-white text-sm font-medium border border-border-dark hover:bg-white/10 transition-colors">
+                                            <span className="material-symbols-outlined text-base">content_copy</span><span className="truncate">Copy</span>
+                                        </button>
+                                        <button onClick={() => setIsModalOpen(false)} className="flex items-center justify-center size-8 rounded-lg text-text-secondary-dark hover:bg-white/10 transition-colors">
+                                            <span className="material-symbols-outlined text-xl">close</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="flex-grow overflow-auto code-scrollbar p-1">
+                                    {/* ... code content ... */}
+                                </div>
+                            </div>
+                        </div>
+                        )}
+                    </div>
+                </div>
+            )
+        };
+        const Screenc6b815a6 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen c6b815a6 not implemented</div>
+        };
+        const Screenca7ba637 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen ca7ba637 not implemented</div>
+        };
+        const Screencbb92a31 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen cbb92a31 not implemented</div>
+        };
+        const Screend840b327 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen d840b327 not implemented</div>
+        };
+        const Screene162dc87 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen e162dc87 not implemented</div>
+        };
+        const Screenf182e2df = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen f182e2df not implemented</div>
+        };
+        const Screenf8476617 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen f8476617 not implemented</div>
+        };
+        const Screenf92545e9 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen f92545e9 not implemented</div>
+        };
+        const Screenfc5da9b7 = () => {
+            // Screen not implemented
+            return <div className="p-4 text-white">Screen fc5da9b7 not implemented</div>
+        };
+        
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <ScreenNavigator />
+                    <Routes>
+                        <Route path="/" element={<HomeSelector />} />
+                        <Route path="/22c691d9" element={<Screen22c691d9 />} />
+                        <Route path="/2410b015" element={<Screen2410b015 />} />
+                        <Route path="/29be9eeb" element={<Screen29be9eeb />} />
+                        <Route path="/2fe33f18" element={<Screen2fe33f18 />} />
+                        <Route path="/3cb53076" element={<Screen3cb53076 />} />
+                        <Route path="/480963e1" element={<Screen480963e1 />} />
+                        <Route path="/4a55fcbc" element={<Screen4a55fcbc />} />
+                        <Route path="/4e755d1b" element={<Screen4e755d1b />} />
+                        <Route path="/736b929f" element={<Screen736b929f />} />
+                        <Route path="/826bb056" element={<Screen826bb056 />} />
+                        <Route path="/8679652b" element={<Screen8679652b />} />
+                        <Route path="/932016e2" element={<Screen932016e2 />} />
+                        <Route path="/94031033" element={<Screen94031033 />} />
+                        <Route path="/96fcfc22" element={<Screen96fcfc22 />} />
+                        <Route path="/9a37ee26" element={<Screen9a37ee26 />} />
+                        <Route path="/a033be69" element={<Screena033be69 />} />
+                        <Route path="/af9825a7" element={<Screenaf9825a7 />} />
+                        <Route path="/b3da1972" element={<Screenb3da1972 />} />
+                        <Route path="/b7431628" element={<Screenb7431628 />} />
+                        <Route path="/c051ec4c" element={<Screenc051ec4c />} />
+                        <Route path="/c6b815a6" element={<Screenc6b815a6 />} />
+                        <Route path="/ca7ba637" element={<Screenca7ba637 />} />
+                        <Route path="/cbb92a31" element={<Screencbb92a31 />} />
+                        <Route path="/d840b327" element={<Screend840b327 />} />
+                        <Route path="/e162dc87" element={<Screene162dc87 />} />
+                        <Route path="/f182e2df" element={<Screenf182e2df />} />
+                        <Route path="/f8476617" element={<Screenf8476617 />} />
+                        <Route path="/f92545e9" element={<Screenf92545e9 />} />
+                        <Route path="/fc5da9b7" element={<Screenfc5da9b7 />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const container = document.getElementById('root');
+        const root = createRoot(container);
+        root.render(<App />);
+    </script>
+</body>
+</html>

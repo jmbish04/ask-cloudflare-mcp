@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Live Container Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec5b",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        font-size: 20px;
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="flex flex-col h-screen">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#23482f] px-6 py-2 shrink-0">
+<div class="flex items-center gap-4 text-white">
+<span class="material-symbols-outlined text-primary text-xl"> aod </span>
+<h2 class="text-white text-base font-bold leading-tight tracking-[-0.015em]">Live Container Workspace</h2>
+</div>
+<div class="flex flex-1 justify-center items-center gap-6 text-sm font-medium">
+<a class="text-white/80 hover:text-white transition-colors" href="#">File</a>
+<a class="text-white/80 hover:text-white transition-colors" href="#">Edit</a>
+<a class="text-white/80 hover:text-white transition-colors" href="#">View</a>
+<a class="text-white/80 hover:text-white transition-colors" href="#">Terminal</a>
+<a class="text-white/80 hover:text-white transition-colors" href="#">Help</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-lg h-8 w-8 bg-transparent hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white/80"> settings </span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBjcwWNWrb9RVFZIdfn-7dCKFbO-DN5YcqAVmnxFtCPl6ejngD0gTDEzISu-qB0mUbxVMH81U0gh0bBt69pDNRCDgoTVf4yRRBiiaZ-gf3dlhu6Opp1jKMn34jeYWo_BP0Z2CXvPhUsVc_r2OiJO4IQnEcU9bZK0B0or3xvb0ZlFt-A2sJulrp8Q4aaQB9suGO01pbl0XlFqFx-oDXjkelXbFrHA3FRmZWl6SRChnIQAofT9YBJfV0jjjtP6M13bopBtf6xysd6Sgg");'></div>
+</div>
+</header>
+<div class="flex grow overflow-hidden">
+<aside class="flex flex-col w-64 bg-[#102216]/50 border-r border-[#23482f] p-4 shrink-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<p class="text-xs font-bold text-white/50 tracking-widest">EXPLORER</p>
+<div class="flex items-center -space-x-2">
+<div class="overflow-visible">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-[#102216] bg-[#23482f] text-[#92c9a4] rounded-full flex items-center justify-center size-6 border-2" data-alt="User avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZHaBCZJ9LdoPJpwR5Wm_3brNd5faQRErEkyUwix3I8DSKDCMN9LoCxEXdo-lgiNUPeKVVXpHwf0LXIrLe1r1nsr9Pit1C47vwE2SFXw6n_DctTC87YktW8SOF8F2K6b_rgDGRbJ-qMLK4sHhkRkDFCEprmeYsHXZxDgBj4DMM-VeZ-pW78n7JAtxkYJEvpRmbQOZupMlq_WWEoVIS2nwWM2HMOmRURl-XICvVfwl4_f4Kty9VrZcnP5ITr0fX6ck7Ukrk6DX4Nmk");'></div>
+</div>
+<div class="overflow-visible">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-[#102216] bg-[#23482f] text-[#92c9a4] rounded-full flex items-center justify-center size-6 border-2" data-alt="User avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAIihJifADowmlfZwbz_n4OHLdsQr39OE1kFCl9qMsbd8DCe8FAZQa-KQUCwmWm3svdq8_AIh1xAXxLrJ5vVjXQIDDtg-xkUywiYZUQY9XAmRLSRml9yAARFSs-ssU7fKXr7rGDJFeptxL5D3CuDF6AsGkMJ7Bt-wQUvU8NpXyJDLJOrv3wdqryanrH8iD3aCe-bej7RK28Bbjt266vXJfKk9ATbiWoacR-vTl_nubWX3A_2u88Av0Qd-Q15y_Og2A7D3g2q71uHvI");'></div>
+</div>
+<div class="overflow-visible">
+<div class="bg-center bg-no-repeat aspect-square bg-cover border-[#102216] bg-[#23482f] text-[#92c9a4] rounded-full flex items-center justify-center size-6 border-2 text-xs" data-alt="User avatar 3">+2</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-white/40" style="font-size: 18px;"> search </span>
+<input class="w-full bg-black/20 border border-[#23482f] rounded-md h-8 pl-8 pr-16 text-sm placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50" placeholder="Search files..."/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+<kbd class="font-sans font-medium text-xs bg-white/10 text-white/50 px-1.5 py-0.5 rounded">⌘ F</kbd>
+</div>
+</div>
+<nav class="flex flex-col gap-0.5 text-sm text-white/80 font-mono mt-2">
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base">expand_more</span>
+<span class="material-symbols-outlined text-base text-yellow-400">folder</span>
+<span>src</span>
+</div>
+<div class="pl-5 flex flex-col">
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base">expand_more</span>
+<span class="material-symbols-outlined text-base text-yellow-400">folder</span>
+<span>routes</span>
+</div>
+<div class="pl-5 flex flex-col">
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>api.ts</span>
+</div>
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>index.ts</span>
+</div>
+</div>
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>config.ts</span>
+</div>
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>db.ts</span>
+</div>
+<div class="flex items-center gap-2 py-1 bg-primary/20 rounded-md -mx-2 px-2 border border-primary/50">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-primary">description</span>
+<span class="text-primary font-bold">utils.ts</span>
+</div>
+</div>
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base">chevron_right</span>
+<span class="material-symbols-outlined text-base text-yellow-400">folder</span>
+<span>public</span>
+</div>
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-purple-400">description</span>
+<span>AGENTS.md</span>
+</div>
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-blue-400">description</span>
+<span>package.json</span>
+</div>
+<div class="flex items-center gap-2 py-1 pr-2">
+<span class="material-symbols-outlined text-base invisible">expand_more</span>
+<span class="material-symbols-outlined text-base text-green-400">description</span>
+<span>wrangler.jsonc</span>
+</div>
+</nav>
+</div>
+</aside>
+<main class="flex flex-col flex-1 bg-[#101d14]">
+<div class="flex flex-col grow">
+<div class="flex border-b border-[#23482f] px-2 shrink-0">
+<a class="flex items-center gap-2 border-b-2 border-b-primary text-white py-2 px-4" href="#">
+<span class="material-symbols-outlined text-base text-primary"> description </span>
+<p class="text-white text-sm font-medium leading-normal">utils.ts</p>
+<div class="flex items-center gap-1 ml-2">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+<p class="text-xs text-primary">Live</p>
+</div>
+</a>
+</div>
+<div class="p-4 overflow-auto font-mono text-sm relative grow">
+<pre class="text-white/80 whitespace-pre-wrap"><code class="language-typescript">
+<span class="text-gray-500">1 </span> <span class="text-fuchsia-400">function</span> <span class="text-blue-400">calculateSum</span>(<span class="text-orange-400">a</span>: <span class="text-teal-300">number</span>, <span class="text-orange-400">b</span>: <span class="text-teal-300">number</span>): <span class="text-teal-300">number</span> {
+<span class="text-gray-500">2 </span>   <span class="bg-blue-500/20"><span class="text-fuchsia-400">return</span> <span class="text-orange-400">a</span> + <span class="text-orange-400">b</span>;</span>
+<span class="text-gray-500">3 </span> }
+<span class="text-gray-500">4 </span> 
+<span class="text-gray-500">5 </span> <span class="text-gray-500">// AI Agent is highlighting this block</span>
+<span class="text-gray-500">6 </span> <span class="text-blue-400">console</span>.<span class="text-yellow-300">log</span>(<span class="text-fuchsia-400">'Starting calculation...'</span>);
+<span class="text-gray-500">7 </span> 
+<span class="text-gray-500">8 </span> <span class="text-fuchsia-400">const</span> result = <span class="text-blue-400">calculateSum</span>(<span class="text-green-400">5</span>, <span class="text-green-400">10</span>);
+<span class="text-gray-500">9 </span> 
+<span class="text-gray-500">10</span> <span class="text-blue-400">console</span>.<span class="text-yellow-300">log</span>(<span class="text-fuchsia-400">`The final result is: </span><span class="text-orange-300">${result}</span><span class="text-fuchsia-400">`</span>);
+<span class="text-gray-500">11</span> 
+<span class="text-gray-500">12</span> <span class="text-gray-500">// Hayden is editing this line</span><span class="inline-block w-0.5 h-5 bg-purple-400 animate-pulse relative -bottom-1 ml-px"></span>
+                        </code></pre>
+<div class="absolute top-10 left-4 text-xs font-sans bg-blue-500 text-white px-2 py-0.5 rounded-t-md rounded-br-md">AI Agent</div>
+<div class="absolute top-[228px] left-[260px] text-xs font-sans bg-purple-400 text-white px-2 py-0.5 rounded-t-md rounded-br-md">Hayden</div>
+</div>
+</div>
+<div class="flex flex-col h-64 shrink-0 border-t border-[#23482f]">
+<div class="flex items-center justify-between border-b border-[#23482f] px-4 shrink-0">
+<div class="flex items-center text-sm">
+<button class="px-3 py-2 text-white/60 hover:text-white transition-colors">TERMINAL</button>
+<button class="px-3 py-2 text-white border-b-2 border-primary flex items-center gap-2">
+<span>PROBLEMS</span>
+<span class="bg-red-500/30 text-red-400 text-xs font-bold px-1.5 py-0.5 rounded-full">4</span>
+</button>
+<button class="px-3 py-2 text-white/60 hover:text-white transition-colors">PORTS</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-1.5 text-white/70 hover:text-white text-xs px-2 py-1 rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                                Filter
+                            </button>
+<button class="flex items-center justify-center h-7 w-7 rounded hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-white/70" style="font-size: 18px;">expand_less</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-hidden">
+<div class="p-4 overflow-auto font-mono text-sm h-full bg-black/20 hidden">
+<pre class="text-white/90 whitespace-pre-wrap"><span class="text-primary">user@container</span>:<span class="text-blue-400">~</span>$ git clone https://github.com/project/repo.git
+Cloning into 'repo'...
+...done.
+<span class="text-primary">user@container</span>:<span class="text-blue-400">~</span>$ cd repo
+<span class="text-primary">user@container</span>:<span class="text-blue-400">~/repo</span>$ npm install
+...
+added 1250 packages from 900 contributors.
+<span class="text-primary">user@container</span>:<span class="text-blue-400">~/repo</span>$ <span class="inline-block w-2 h-4 bg-primary animate-pulse relative -bottom-0.5"></span></pre>
+</div>
+<div class="overflow-auto font-sans text-sm h-full bg-black/20 text-white flex flex-col">
+<div class="px-4 py-2 border-b border-[#23482f] shrink-0">
+<div class="flex items-center gap-2">
+<button class="flex-1 flex items-center justify-center gap-2 bg-primary/20 hover:bg-primary/30 text-primary text-xs font-bold px-3 py-1.5 rounded-md transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">auto_awesome</span>
+<span>Send all to Agent</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/80 text-xs px-3 py-1.5 rounded-md transition-colors">
+<span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span>
+<span>Copy All</span>
+</button>
+</div>
+</div>
+<div class="overflow-y-auto">
+<div class="group">
+<div class="flex items-center gap-2 p-2 hover:bg-white/5 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-white/80" style="font-size: 18px;">expand_more</span>
+<span class="material-symbols-outlined text-base text-blue-400 -ml-1">description</span>
+<p class="flex-1 text-white font-medium">src/utils.ts</p>
+<div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white/80 text-xs px-2 py-1 rounded transition-colors" title="Send file problems to Agent"><span class="material-symbols-outlined" style="font-size: 14px;">auto_awesome</span><span>Send</span></button>
+<button class="p-1 rounded hover:bg-white/10 text-white/70 hover:text-white transition-colors" title="Copy file problems"><span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span></button>
+</div>
+<span class="bg-white/10 text-white/80 text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">4</span>
+</div>
+<div class="pl-5 border-l border-white/10 ml-4">
+<div class="py-1 pl-4 flex items-start gap-3 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-red-500 mt-0.5 shrink-0" style="font-size: 16px;">error</span>
+<div class="flex-1">
+<p class="text-white/90">Cannot find name 'calculateSum'. Did you mean 'calculateSums'?</p>
+<p class="text-white/50 text-xs mt-0.5 font-mono">8:15</p>
+</div>
+</div>
+<div class="py-1 pl-4 flex items-start gap-3 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-yellow-500 mt-0.5 shrink-0" style="font-size: 16px;">warning</span>
+<div class="flex-1">
+<p class="text-white/90">'result' is declared but its value is never read.</p>
+<p class="text-white/50 text-xs mt-0.5 font-mono">8:7</p>
+</div>
+</div>
+<div class="py-1 pl-4 flex items-start gap-3 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-yellow-500 mt-0.5 shrink-0" style="font-size: 16px;">warning</span>
+<div class="flex-1">
+<p class="text-white/90">Parameter 'b' is declared but its value is never read.</p>
+<p class="text-white/50 text-xs mt-0.5 font-mono">1:43</p>
+</div>
+</div>
+<div class="py-1 pl-4 flex items-start gap-3 hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-red-500 mt-0.5 shrink-0" style="font-size: 16px;">error</span>
+<div class="flex-1">
+<p class="text-white/90">Type 'string' is not assignable to type 'number'.</p>
+<p class="text-white/50 text-xs mt-0.5 font-mono">8:29</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-4 overflow-auto font-mono text-sm h-full bg-black/20 hidden">
+<div class="grid grid-cols-[1fr_1fr_1fr_auto] gap-x-6 gap-y-2 items-center">
+<div class="font-bold text-white/60">Port</div>
+<div class="font-bold text-white/60">Forwarded Address</div>
+<div class="font-bold text-white/60">Status</div>
+<div class="font-bold text-white/60">Actions</div>
+<div class="text-white/90">3000</div>
+<div><a class="text-blue-400 hover:underline" href="#">localhost:3000</a></div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-white/90">Active</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-white/70 hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">public</span>
+</button>
+<button class="text-white/70 hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+</button>
+</div>
+<div class="text-white/90">5432</div>
+<div><a class="text-blue-400 hover:underline" href="#">localhost:5432</a></div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-white/90">Active</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-white/70 hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">public</span>
+</button>
+<button class="text-white/70 hover:text-white transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Studio Workspace: Code Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#258cf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+        }
+        /* Custom scrollbar for a more integrated look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #223649;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #314d68;
+        }
+        .gutter-line-number {
+            color: #4a5a6a;
+            text-align: right;
+            padding-right: 1.5rem;
+            user-select: none;
+        }
+        .code-line-content {
+            white-space: pre;
+            color: #c9d1d9;
+        }
+        .code-keyword { color: #f97583; }
+        .code-string { color: #a5d6ff; }
+        .code-function { color: #d2a8ff; }
+        .code-variable { color: #79c0ff; }
+        .code-comment { color: #8b949e; }
+        .code-number { color: #79c0ff; }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-white">
+<div class="flex flex-col h-screen">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#223649] px-4 py-2 flex-shrink-0">
+<div class="flex items-center gap-4 text-white">
+<div class="text-primary size-5">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-base font-bold leading-tight tracking-[-0.015em]">Studio Workspace</h2>
+</div>
+<div class="flex flex-1 justify-end items-center gap-6">
+<div class="flex gap-1">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 w-8 hover:bg-[#223649] text-white/80 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">notifications</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 w-8 hover:bg-[#223649] text-white/80 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">forum</span>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 w-8 hover:bg-[#223649] text-white/80 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDIEZrPSBBA_9SPFduSGE2R3A8BJwd1_lZBeI2A_S37jSaorzmba7XPk9lm8JRd1idPXxXh0ZE1QQMsZAho_QATVIM7bmCNR-ATgl8XbQ-Qk4bv9_ZzCgc4HFBYtx4Tp-W-L9rUb1rs-PUtUyvOdBKktI0TzjMOjdBUuaawL1bLRLozILDiJHuw5ny4i_vZ1eQu9XRO-RIYx0VwQ-7yAWOGTC-LLtFhFM3Efr0DHW_SQBlL70pGxmo_vPR2fYv2_zfNJc7LEV7ebgU");'></div>
+</div>
+</header>
+<div class="flex flex-1 min-h-0">
+<!-- Left Pane -->
+<aside class="w-[280px] flex flex-col flex-shrink-0 bg-[#0c131a] border-r border-[#223649]">
+<div class="p-4 border-b border-[#223649]">
+<h3 class="text-xs text-[#90adcb] font-semibold uppercase tracking-wider mb-2">Repository</h3>
+<div class="flex gap-3 items-center p-2 rounded-lg bg-[#101a23] hover:bg-[#223649] cursor-pointer">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-md size-8" data-alt="Cloudflare logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQTEK9PlC9DK0BMRRNfM55LJJ_XZwz2xcS5ccYVokKOmhruZH8iZ3492Jnf55XekzDrGCrFoYUsxXoQ91BTRDlFmhp4zaBrgje4jL1upQJ98eFW5Ae8t8PRHwxBWds_cgi6r2vCnBNeSPuV9eUYgKE9skOhXain0mVnc0ZwIaVP9YLvYXPt5fIVTVHzFtTbMIowdVTbGw4GSEcMFkapFCq7u32d0TgfxHiwX4gw2qwkkNjvTDGk5ipBQRrH1RR2HH4-T6X9lULAVk");'></div>
+<div class="flex-1">
+<h1 class="text-white text-sm font-medium leading-normal">Cloudflare Migration</h1>
+<p class="text-[#90adcb] text-xs font-normal leading-normal">ACME Corp Repo</p>
+</div>
+<span class="material-symbols-outlined text-[#90adcb] text-xl">unfold_more</span>
+</div>
+</div>
+<div class="flex-1 p-4 overflow-y-auto">
+<h3 class="text-xs text-[#90adcb] font-semibold uppercase tracking-wider mb-2">Files</h3>
+<div class="flex flex-col gap-0.5 text-sm text-[#90adcb]">
+<div class="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer">
+<span class="material-symbols-outlined text-base">folder</span><span>.github</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer">
+<span class="material-symbols-outlined text-base">folder</span><span>node_modules</span>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer bg-[#223649]/50">
+<span class="material-symbols-outlined text-base">folder_open</span><span class="text-white">src</span>
+</div>
+<div class="flex items-center gap-2 py-1 pl-6 pr-2 rounded hover:bg-[#223649] cursor-pointer">
+<span class="material-symbols-outlined text-base">folder</span><span>lib</span>
+</div>
+<div class="flex items-center gap-2 py-1 pl-6 pr-2 rounded hover:bg-[#223649] cursor-pointer bg-[#223649]">
+<span class="material-symbols-outlined text-base text-white">folder_open</span><span class="text-white">workers</span>
+</div>
+<div class="flex items-center justify-between py-1 pl-10 pr-2 rounded hover:bg-[#223649] cursor-pointer bg-primary/20">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base text-white">code</span><span class="text-white">auth.ts</span></div>
+<div class="flex items-center gap-1.5">
+<span class="size-1.5 rounded-full bg-red-500" data-alt="Red dot indicating a blocker"></span>
+<span class="size-1.5 rounded-full bg-yellow-500" data-alt="Yellow dot indicating an issue"></span>
+</div>
+</div>
+<div class="flex items-center justify-between py-1 pl-10 pr-2 rounded hover:bg-[#223649] cursor-pointer">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">code</span><span>cache.ts</span></div>
+</div>
+<div class="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer">
+<span class="material-symbols-outlined text-base">description</span><span>.gitignore</span>
+</div>
+<div class="flex items-center justify-between py-1 px-2 rounded hover:bg-[#223649] cursor-pointer">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">description</span><span>package.json</span></div>
+<span class="size-1.5 rounded-full bg-blue-500" data-alt="Blue dot indicating a change"></span>
+</div>
+<div class="flex items-center justify-between py-1 px-2 rounded hover:bg-[#223649] cursor-pointer">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-base">description</span><span>wrangler.jsonc</span></div>
+<span class="size-1.5 rounded-full bg-yellow-500" data-alt="Yellow dot indicating an issue"></span>
+</div>
+</div>
+</div>
+<div class="p-4 border-t border-[#223649]">
+<h3 class="text-xs text-[#90adcb] font-semibold uppercase tracking-wider mb-2">Migration Pillars</h3>
+<div class="flex flex-col">
+<details class="flex flex-col border-t border-t-[#314d68] py-1.5 group" open="">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-1 list-none">
+<p class="text-white text-sm font-medium leading-normal">Authentication</p>
+<span class="material-symbols-outlined text-white group-open:rotate-180 transition-transform text-xl">expand_more</span>
+</summary>
+<p class="text-[#90adcb] text-sm font-normal leading-normal pb-1">Ensure API keys and tokens are securely managed.</p>
+</details>
+<details class="flex flex-col border-t border-t-[#314d68] py-1.5 group">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-1 list-none">
+<p class="text-white text-sm font-medium leading-normal">DNS Configuration</p>
+<span class="material-symbols-outlined text-white group-open:rotate-180 transition-transform text-xl">expand_more</span>
+</summary>
+<p class="text-[#90adcb] text-sm font-normal leading-normal pb-1">Content for DNS Configuration pillar.</p>
+</details>
+<details class="flex flex-col border-t border-t-[#314d68] py-1.5 group">
+<summary class="flex cursor-pointer items-center justify-between gap-6 py-1 list-none">
+<p class="text-white text-sm font-medium leading-normal">Worker Scripts</p>
+<span class="material-symbols-outlined text-white group-open:rotate-180 transition-transform text-xl">expand_more</span>
+</summary>
+<p class="text-[#90adcb] text-sm font-normal leading-normal pb-1">Content for Worker Scripts pillar.</p>
+</details>
+</div>
+</div>
+</aside>
+<!-- Center Pane -->
+<main class="flex-1 flex flex-col min-w-0">
+<div class="flex-shrink-0 border-b border-[#223649]">
+<div class="flex px-4 gap-6">
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-white py-3" href="#">
+<p class="text-white text-sm font-bold leading-normal">Code</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#90adcb] hover:text-white py-3" href="#">
+<p class="text-sm font-bold leading-normal">Diff</p>
+</a>
+<a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#90adcb] hover:text-white py-3" href="#">
+<p class="text-sm font-bold leading-normal">Config</p>
+</a>
+</div>
+</div>
+<div class="flex items-center flex-shrink-0 px-4 py-2 bg-[#0c131a] border-b border-[#223649]">
+<div class="flex flex-wrap gap-1.5 text-sm">
+<a class="text-[#90adcb] hover:text-white" href="#">src</a>
+<span class="text-[#90adcb]">/</span>
+<a class="text-[#90adcb] hover:text-white" href="#">workers</a>
+<span class="text-[#90adcb]">/</span>
+<span class="text-white">auth.ts</span>
+</div>
+</div>
+<div class="flex-1 overflow-auto bg-[#101a23] font-mono text-sm">
+<div class="flex">
+<div class="flex-shrink-0 sticky top-0 bg-[#101a23]">
+<div class="gutter-line-number">1</div>
+<div class="gutter-line-number">2</div>
+<div class="gutter-line-number">3</div>
+<div class="gutter-line-number">4</div>
+<div class="relative group">
+<div class="absolute left-1.5 top-1/2 -translate-y-1/2 h-full w-1 bg-yellow-500 rounded-full"></div>
+<div class="absolute -left-1 top-1/2 -translate-y-1/2 z-10 hidden group-hover:block bg-[#1a2937] p-3 rounded-lg border border-[#314d68] shadow-2xl w-64">
+<p class="text-white font-display text-sm mb-1">AI-detected issue:</p>
+<p class="text-[#90adcb] font-display text-xs mb-3">Usage of `env.API_KEY` is not recommended. Use secrets for sensitive data.</p>
+<button class="w-full flex items-center justify-center rounded-md h-8 px-3 bg-primary text-white text-xs font-bold leading-normal font-display">
+<span class="truncate">Apply Fix</span>
+</button>
+</div>
+<div class="gutter-line-number">5</div>
+</div>
+<div class="gutter-line-number">6</div>
+<div class="gutter-line-number">7</div>
+<div class="gutter-line-number">8</div>
+<div class="gutter-line-number">9</div>
+<div class="relative group">
+<div class="absolute left-1.5 top-1/2 -translate-y-1/2 h-full w-1 bg-red-500 rounded-full"></div>
+<div class="absolute -left-1 top-1/2 -translate-y-1/2 z-10 hidden group-hover:block bg-[#1a2937] p-3 rounded-lg border border-[#314d68] shadow-2xl w-64">
+<p class="text-white font-display text-sm mb-1">AI-detected blocker:</p>
+<p class="text-[#90adcb] font-display text-xs mb-3">Hardcoded credentials found. This is a major security vulnerability.</p>
+<button class="w-full flex items-center justify-center rounded-md h-8 px-3 bg-primary text-white text-xs font-bold leading-normal font-display">
+<span class="truncate">Apply Fix</span>
+</button>
+</div>
+<div class="gutter-line-number">10</div>
+</div>
+<div class="gutter-line-number">11</div>
+<div class="gutter-line-number">12</div>
+</div>
+<div class="flex-1 pr-4">
+<div class="code-line-content"><span class="code-keyword">export</span> <span class="code-keyword">default</span> {</div>
+<div class="code-line-content"> <span class="code-keyword">async</span> <span class="code-function">fetch</span>(<span class="code-variable">request</span>, <span class="code-variable">env</span>) {</div>
+<div class="code-line-content"> <span class="code-comment">// Authenticate the request</span></div>
+<div class="code-line-content"> <span class="code-keyword">const</span> <span class="code-variable">headers</span> = <span class="code-variable">request</span>.<span class="code-variable">headers</span>;</div>
+<div class="code-line-content"> <span class="code-keyword">const</span> <span class="code-variable">apiKey</span> = <span class="code-variable">env</span>.<span class="code-variable">API_KEY</span>;</div>
+<div class="code-line-content"></div>
+<div class="code-line-content"> <span class="code-keyword">if</span> (<span class="code-variable">headers</span>.<span class="code-function">get</span>(<span class="code-string">'X-API-Key'</span>) !== <span class="code-variable">apiKey</span>) {</div>
+<div class="code-line-content"> <span class="code-keyword">return</span> <span class="code-keyword">new</span> <span class="code-function">Response</span>(<span class="code-string">'Unauthorized'</span>, { <span class="code-variable">status</span>: <span class="code-number">401</span> });</div>
+<div class="code-line-content">    }</div>
+<div class="code-line-content"> <span class="code-keyword">const</span> <span class="code-variable">password</span> = <span class="code-string">"p@ssword123"</span>; <span class="code-comment">// TODO: Remove this!</span></div>
+<div class="code-line-content"> <span class="code-keyword">return</span> <span class="code-keyword">new</span> <span class="code-function">Response</span>(<span class="code-string">'Authenticated'</span>);</div>
+<div class="code-line-content">  },</div>
+<div class="code-line-content">};</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Pane -->
+<aside class="w-[380px] flex flex-col flex-shrink-0 bg-[#0c131a] border-l border-[#223649]">
+<div class="flex-shrink-0 p-4 border-b border-[#223649]">
+<h3 class="text-sm font-semibold text-white">AI Assistant</h3>
+</div>
+<div class="flex-1 p-4 flex flex-col gap-6 overflow-y-auto">
+<!-- System Message -->
+<div class="flex gap-3">
+<div class="flex-shrink-0 size-7 flex items-center justify-center rounded-full bg-[#223649]">
+<span class="material-symbols-outlined text-[#90adcb] text-base">psychology</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-medium text-white mb-2">Analyzing `wrangler.jsonc` for deprecated fields...</p>
+<details class="text-sm text-[#90adcb] group">
+<summary class="cursor-pointer list-none flex items-center gap-1">
+<span class="font-medium">Reasoning</span>
+<span class="material-symbols-outlined text-base group-open:hidden">arrow_drop_down</span>
+<span class="material-symbols-outlined text-base hidden group-open:inline">arrow_drop_up</span>
+</summary>
+<div class="mt-2 pl-4 border-l border-[#314d68] text-xs space-y-1">
+<p>Querying Cloudflare Docs for latest `wrangler.json` schema...</p>
+<p>Reading local `wrangler.jsonc` file...</p>
+<p>Comparing schema versions and identifying deprecated keys...</p>
+</div>
+</details>
+</div>
+</div>
+<!-- Assistant Message -->
+<div class="flex gap-3">
+<div class="flex-shrink-0 size-7 flex items-center justify-center rounded-full bg-primary/20">
+<span class="material-symbols-outlined text-primary text-base">auto_awesome</span>
+</div>
+<div class="flex-1">
+<p class="text-sm text-white mb-2">I found a potential issue in <code class="text-xs bg-[#223649] py-0.5 px-1 rounded">wrangler.jsonc</code>. The `type` field is deprecated. Here is a suggested fix:</p>
+<div class="bg-[#101a23] border border-[#314d68] rounded-lg overflow-hidden">
+<div class="px-3 py-1 bg-[#223649] text-xs text-[#90adcb]">wrangler.jsonc</div>
+<div class="p-3 font-mono text-xs">
+<pre class="text-red-400">-  "type": "webpack",</pre>
+<pre class="text-green-400">+  "main": "./dist/worker.js",</pre>
+</div>
+</div>
+<button class="mt-3 w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90">
+<span class="truncate">Dispatch Engineer to Apply Fix</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 p-4 border-t border-[#223649]">
+<div class="relative">
+<input class="w-full h-10 bg-[#101a23] border border-[#314d68] rounded-lg pl-4 pr-10 text-sm text-white placeholder:text-[#90adcb] focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Ask about your Cloudflare migration..." type="text"/>
+<button class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center size-7 rounded-lg bg-[#223649] hover:bg-primary text-white">
+<span class="material-symbols-outlined text-lg">arrow_upward</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</body></html>
