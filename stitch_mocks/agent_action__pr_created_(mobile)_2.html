@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Governance &amp; Drift Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#258cf4",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101922",
+              "slate": {
+                "800": "#1c2a3a",
+                "700": "#2c3e50",
+                "600": "#4a5f78",
+                "500": "#6b819e",
+                "400": "#90adcb",
+                "300": "#c0d0e3",
+              },
+              "diff-add": "rgba(42, 168, 106, 0.2)",
+              "diff-add-line": "rgba(42, 168, 106, 0.4)",
+              "diff-del": "rgba(239, 68, 68, 0.2)",
+              "diff-del-line": "rgba(239, 68, 68, 0.4)",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "mono": ["Roboto Mono", "monospace"],
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 20
+        }
+    </style>
+</head>
+<body class="font-display bg-background-dark text-slate-300">
+<div class="flex h-screen w-full flex-col bg-[#101922]">
+<header class="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold text-white">Governance &amp; Drift Dashboard</h1>
+<div class="flex items-center gap-2 rounded-md bg-slate-800 px-3 py-1.5">
+<span class="material-symbols-outlined text-slate-400 !text-base">folder_managed</span>
+<span class="text-sm font-medium text-white">worker-auth-service</span>
+<span class="inline-flex items-center gap-1.5 rounded-md bg-red-500/10 px-2 py-0.5 text-xs font-semibold text-red-400">
+<span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+Drift Detected
+</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="rounded-md border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">Edit Configuration</button>
+<button class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-blue-600">Sync Documentation</button>
+</div>
+</header>
+<div class="flex flex-1 flex-col gap-6 overflow-y-auto p-6">
+<div class="rounded-xl border border-slate-800 bg-slate-800/50">
+<div class="flex items-center justify-between border-b border-slate-800 p-4">
+<h2 class="text-base font-semibold text-white">Repository Health</h2>
+</div>
+<div class="grid grid-cols-1 divide-y divide-slate-800 sm:grid-cols-2 md:grid-cols-4 md:divide-x md:divide-y-0">
+<div class="p-4">
+<div class="text-sm text-slate-400">Health Score</div>
+<div class="mt-1 flex items-baseline gap-2">
+<span class="text-2xl font-bold text-orange-400">B+</span>
+<span class="text-lg font-medium text-slate-400">/ 85%</span>
+</div>
+</div>
+<div class="p-4">
+<div class="text-sm text-slate-400">Documented Bindings</div>
+<div class="mt-1 text-2xl font-bold text-white">12 / 15</div>
+</div>
+<div class="p-4">
+<div class="text-sm text-slate-400">Drift Detected</div>
+<div class="mt-1 text-2xl font-bold text-red-400">3 files</div>
+</div>
+<div class="p-4">
+<div class="text-sm text-slate-400">Security Flags</div>
+<div class="mt-1 text-2xl font-bold text-yellow-400">1</div>
+</div>
+</div>
+</div>
+<div class="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(300px,1fr)_minmax(0,2fr)]">
+<div class="flex flex-col rounded-xl border border-slate-800 bg-slate-800/50">
+<div class="border-b border-slate-800 p-4">
+<h3 class="text-base font-semibold text-white">The Audit</h3>
+</div>
+<div class="flex-1 p-2">
+<ul class="space-y-0.5 font-mono text-sm">
+<li>
+<a class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+<span class="material-symbols-outlined !text-base text-slate-500">folder</span>
+<span>.github</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+<span class="material-symbols-outlined !text-base text-slate-500">folder</span>
+<span>src</span>
+</a>
+<ul class="ml-4 mt-0.5 space-y-0.5 border-l border-slate-700 pl-4">
+<li>
+<a class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+<span class="material-symbols-outlined !text-base text-slate-500">description</span>
+<span>index.ts</span>
+</a>
+</li>
+</ul>
+</li>
+<li>
+<a class="flex items-center justify-between gap-2 rounded-md bg-red-500/10 px-2 py-1.5 font-medium text-white ring-1 ring-red-500/30" href="#">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined !text-base text-slate-500">description</span>
+<span>wrangler.jsonc</span>
+</div>
+<span class="rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-400">Drift</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+<span class="material-symbols-outlined !text-base text-slate-500">description</span>
+<span>package.json</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+<span class="material-symbols-outlined !text-base text-slate-500">description</span>
+<span>README.md</span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col rounded-xl border border-slate-800 bg-slate-800/50">
+<div class="border-b border-slate-800 p-4">
+<h3 class="text-base font-semibold text-white">The Diff: <span class="text-slate-400">wrangler.jsonc</span></h3>
+</div>
+<div class="flex flex-1 flex-col overflow-hidden">
+<div class="grid grid-cols-2 border-b border-slate-700">
+<div class="px-4 py-2">
+<p class="text-sm font-medium text-slate-300">Current Documentation</p>
+</div>
+<div class="border-l border-slate-700 px-4 py-2">
+<p class="text-sm font-medium text-slate-300">Proposed AI-Generated Documentation</p>
+</div>
+</div>
+<div class="flex-1 overflow-auto font-mono text-xs">
+<div class="grid grid-cols-2">
+<div class="whitespace-pre-wrap p-4">
+<span class="text-slate-500">...</span>
+<span class="text-slate-500">  "kv_namespaces": [</span>
+<span class="text-slate-500">    {</span>
+<span class="text-slate-500">      "binding": "SESSION_KV",</span>
+<span class="text-slate-500">      "id": "..."</span>
+<span class="text-slate-500">    }</span>
+<span class="bg-diff-del"><span class="border-l-2 border-diff-del-line pl-2">    {</span></span>
+<span class="bg-diff-del"><span class="border-l-2 border-diff-del-line pl-2">      "binding": "USER_KV",</span></span>
+<span class="bg-diff-del"><span class="border-l-2 border-diff-del-line pl-2">      "id": "..."</span></span>
+<span class="bg-diff-del"><span class="border-l-2 border-diff-del-line pl-2">    }</span></span>
+<span class="text-slate-500">  ],</span>
+<span class="text-slate-500">...</span>
+</div>
+<div class="border-l border-slate-700 whitespace-pre-wrap p-4">
+<span class="text-slate-500">...</span>
+<span class="text-slate-500">  "kv_namespaces": [</span>
+<span class="text-slate-500">    {</span>
+<span class="text-slate-500">      "binding": "SESSION_KV",</span>
+<span class="text-slate-500">      "id": "..."</span>
+<span class="text-slate-500">    },</span>
+<span class="bg-diff-add"><span class="border-l-2 border-diff-add-line pl-2">    {</span></span>
+<span class="bg-diff-add"><span class="border-l-2 border-diff-add-line pl-2">      "//binding": "USER_KV",</span></span>
+<span class="bg-diff-add"><span class="border-l-2 border-diff-add-line pl-2">      "//description": "Stores user profile data.",</span></span>
+<span class="bg-diff-add"><span class="border-l-2 border-diff-add-line pl-2">      "//id": "..."</span></span>
+<span class="bg-diff-add"><span class="border-l-2 border-diff-add-line pl-2">    }</span></span>
+<span class="text-slate-500">  ],</span>
+<span class="text-slate-500">...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

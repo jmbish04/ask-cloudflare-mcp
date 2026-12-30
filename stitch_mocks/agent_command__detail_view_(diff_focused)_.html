@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Command: Detail View (Diff Focused)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#258cf4",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="flex h-auto min-h-screen w-full items-center justify-center p-4 sm:p-6 lg:p-8">
+<div class="flex w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-[#1a2632] shadow-2xl">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-6 py-4">
+<div class="flex items-center gap-3 text-white">
+<div class="text-primary">
+<svg class="h-6 w-6" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 4C25.7818 14.2173 33.7827 22.2182 44 24C33.7827 25.7818 25.7818 33.7827 24 44C22.2182 33.7827 14.2173 25.7818 4 24C14.2173 22.2182 22.2182 14.2173 24 4Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Agent Command: Detail View</h2>
+</div>
+<button class="flex h-9 w-9 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-transparent text-white/70 transition-colors hover:bg-white/10 hover:text-white">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+</header>
+<!-- Main Content Grid -->
+<main class="grid grid-cols-1 gap-6 p-6 md:grid-cols-2 md:gap-8">
+<!-- Left Column: Agent Plan -->
+<div class="flex flex-col gap-4">
+<h3 class="text-base font-semibold text-white/90">Agent Plan</h3>
+<!-- Timeline -->
+<div class="grid grid-cols-[auto_1fr] gap-x-3">
+<div class="flex flex-col items-center gap-1.5 pt-1.5">
+<span class="material-symbols-outlined text-xl text-green-400">check_circle</span>
+<div class="w-px grow bg-white/10"></div>
+</div>
+<div class="flex flex-1 flex-col pb-6 pt-1"><p class="text-white/80 text-sm font-normal leading-normal">Read file user_service.py</p></div>
+<div class="flex flex-col items-center gap-1.5">
+<div class="h-1.5 w-px bg-white/10"></div>
+<span class="material-symbols-outlined text-xl text-green-400">check_circle</span>
+<div class="w-px grow bg-white/10"></div>
+</div>
+<div class="flex flex-1 flex-col pb-6 pt-1"><p class="text-white/80 text-sm font-normal leading-normal">Detected potential NullPointerException on line 42</p></div>
+<div class="flex flex-col items-center gap-1.5 pb-1.5">
+<div class="h-1.5 w-px bg-white/10"></div>
+<span class="material-symbols-outlined text-xl text-green-400">check_circle</span>
+</div>
+<div class="flex flex-1 flex-col pt-1"><p class="text-white/80 text-sm font-normal leading-normal">Wrote patch to add a null check before accessing user.profile</p></div>
+</div>
+</div>
+<!-- Right Column: Code Snippet -->
+<div class="flex flex-col gap-4">
+<h3 class="text-base font-semibold text-white/90">Code Snippet</h3>
+<!-- BodyText -->
+<p class="text-white/60 text-sm font-normal leading-normal">
+                      A diff showing the proposed change with additions in green and deletions in red.
+                    </p>
+<!-- Kibo Code Block -->
+<div class="flex flex-col rounded-lg bg-[#0d1117] font-mono text-sm">
+<div class="flex items-center justify-between border-b border-white/10 px-4 py-2">
+<span class="text-white/50">user_service.py</span>
+</div>
+<div class="p-4">
+<pre class="whitespace-pre-wrap"><code><span class="text-gray-500">...</span>
+<span class="text-red-400 bg-red-900/20 block">- user.profile.update_avatar(url)</span>
+<span class="text-green-400 bg-green-900/20 block">+ if user.profile:</span>
+<span class="text-green-400 bg-green-900/20 block">+     user.profile.update_avatar(url)</span>
+<span class="text-gray-500">...</span></code></pre>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Section -->
+<footer class="mt-auto border-t border-white/10 p-6">
+<!-- Composer -->
+<div class="flex w-full items-center gap-3">
+<div class="h-10 w-10 shrink-0 rounded-full bg-cover bg-center" data-alt="circular user avatar profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC45ThN9Pwyqm3UqGF-9xJ2S1LGfiHyJ24kSITFOI7VnJd5ru69N8Z-yEx4b1u1HYuaTkLqJ8kkfrR_R9Tc2cccrqiXDz-xTEq5lH2zPJNnWbo64AcJ2A1vK8MBxy4UKRnXIxW0VOTM5-1azhsBUUi4K8m7LRC9aYaZZcbXIjC3d2_9rkKrl2xHQQQAdeuR0oBCc-THF0P_MQvvqT5tLLYIHVDh9pwvYu6McNCcg2Qn7iMVLdz5Ptf8G5i9WPASiFdyHm__NPR7R6s')"></div>
+<label class="flex h-12 min-w-40 flex-1 flex-col">
+<div class="flex h-full w-full flex-1 items-stretch rounded-lg">
+<input class="form-input h-full flex-1 resize-none overflow-hidden rounded-l-lg border-r-0 border-none bg-[#223649] px-4 pr-2 text-base font-normal leading-normal text-white placeholder:text-white/50 focus:outline-0 focus:ring-0" placeholder="Reply to Agent..." value=""/>
+<div class="flex items-center justify-center rounded-r-lg border-l-0 border-none bg-[#223649] pr-2">
+<button class="flex items-center justify-center p-2 text-white/50 transition-colors hover:text-primary">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</label>
+</div>
+<!-- ButtonGroup -->
+<div class="mt-6 flex flex-wrap-reverse justify-stretch gap-3 sm:flex-nowrap">
+<button class="flex h-12 flex-1 basis-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-transparent px-5 text-base font-bold leading-normal tracking-[0.015em] text-white transition-colors hover:bg-white/10 sm:basis-auto">
+<span class="truncate">Reject</span>
+</button>
+<button class="flex h-12 flex-1 basis-full cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-5 text-base font-bold leading-normal tracking-[0.015em] text-white transition-opacity hover:opacity-90 sm:basis-auto">
+<span class="truncate">Approve &amp; Merge</span>
+</button>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

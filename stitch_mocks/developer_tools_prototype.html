@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developer Tools Prototype</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#258cf4",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101922",
+              "surface-dark": "#16222d",
+              "slate": {
+                "800": "#1c2a3a",
+                "700": "#2c3e50",
+                "600": "#4a5f78",
+                "500": "#6b819e",
+                "400": "#90adcb",
+                "300": "#c0d0e3",
+              },
+              "diff-add": "rgba(42, 168, 106, 0.2)",
+              "diff-add-line": "rgba(42, 168, 106, 0.4)",
+              "diff-del": "rgba(239, 68, 68, 0.2)",
+              "diff-del-line": "rgba(239, 68, 68, 0.4)",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"],
+              "mono": ["Roboto Mono", "monospace"],
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+    <style>
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+        }
+        /* Custom scrollbar for a more integrated look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #223649;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #314d68;
+        }
+        .gutter-line-number {
+            color: #4a5a6a;
+            text-align: right;
+            padding-right: 1.5rem;
+            user-select: none;
+        }
+        .code-line-content {
+            white-space: pre;
+            color: #c9d1d9;
+        }
+        .code-keyword { color: #f97583; }
+        .code-string { color: #a5d6ff; }
+        .code-function { color: #d2a8ff; }
+        .code-variable { color: #79c0ff; }
+        .code-comment { color: #8b949e; }
+        .code-number { color: #79c0ff; }
+    </style>
+</head>
+<body class="dark bg-background-dark">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+      'use strict';
+
+      const { useState, useEffect } = React;
+      const { createRoot } = ReactDOM;
+      const { MemoryRouter, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+      // Mock navigation for components to link between pages
+      const NavMenu = () => (
+        <div className="flex flex-wrap gap-4 p-4 bg-slate-900 border-b border-slate-700">
+          <Link to="/" className="text-primary hover:underline">1. Agent Action</Link>
+          <Link to="/research" className="text-primary hover:underline">2. Deep Research</Link>
+          <Link to="/governance" className="text-primary hover:underline">3. Governance</Link>
+          <Link to="/studio" className="text-primary hover:underline">4. Studio</Link>
+        </div>
+      );
+
+      // Screen 1: AgentActionScreen (4e755d1bb6cc427ea807ebc2b6306bb2)
+      const AgentActionScreen = () => {
+        const [inputValue, setInputValue] = useState("");
+
+        const handleInputChange = (e) => {
+          setInputValue(e.target.value);
+        };
+        
+        return (
+          <div className="font-display bg-background-dark text-white">
+              <NavMenu />
+            <div className="flex w-full items-center justify-center p-4">
+              <div className="flex h-[844px] w-full max-w-[390px] flex-col overflow-hidden rounded-xl border border-zinc-700 bg-[#101a23] shadow-2xl">
+                <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#223649] px-4 py-3">
+                  <div className="flex items-center gap-3 text-white">
+                    <div className="size-6 text-primary">
+                      <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path clipRule="evenodd" d="M24 4H42V17.3333V30.6667H24V44H6V30.6667V17.3333H24V4Z" fill="currentColor" fillRule="evenodd"></path>
+                      </svg>
+                    </div>
+                    <h2 className="text-white text-base font-bold leading-tight tracking-[-0.015em]">Engineering Agent</h2>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="text-white">
+                      <span className="material-symbols-outlined text-zinc-400" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>more_vert</span>
+                    </div>
+                  </div>
+                </header>
+                <main className="flex flex-1 flex-col overflow-y-auto px-2 pt-4">
+                  <div className="flex gap-3 p-2">
+                    <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 shrink-0" data-alt="Engineering Agent's abstract logo" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjZaeemqsxynJ_jMwErGsyZKLmkKQFgb2W0Qr7U9pAt8bTSZqjQ_NclUoT_LmpeImvMXXHl_VOgbPYSA9j8FXI41emyvZMDLas3nQNmsFMRoNNGD92s6zvIpFSoWSAb0K0K7wWHStNr_QCF5kdoOveVansEl4kAJhDRKeJpfDlEeCUFJHwmNl0clPJuGNzHpgWqJg5mmcY7iR0FEARIQGSQuHoq6-mf2CrKxl9azt0FnsgDq9_9SQW-WYI72Orp4UZDklA1zICEP0")'}}></div>
+                    <div className="flex flex-1 flex-col items-stretch gap-3">
+                      <div className="flex flex-col gap-1">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <p className="text-white text-sm font-bold leading-tight">Engineering Agent</p>
+                          <p className="text-[#90adcb] text-xs font-normal leading-normal">2:45 PM</p>
+                        </div>
+                      </div>
+                      <div className="w-full max-w-sm rounded-lg bg-[#223649] p-4">
+                        <p className="text-white text-base font-medium leading-normal mb-4">Pull Request Created</p>
+                        <div className="grid grid-cols-[24px_1fr] gap-x-3">
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="text-primary material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1, 'wght' 700"}}>check_circle</div>
+                            <div className="w-[2px] bg-primary h-full"></div>
+                          </div>
+                          <div className="flex flex-1 flex-col pb-5 pt-0.5">
+                            <p className="text-white text-sm font-medium leading-normal">Branch Created</p>
+                          </div>
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="text-primary material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1, 'wght' 700"}}>check_circle</div>
+                            <div className="w-[2px] bg-primary h-full"></div>
+                          </div>
+                          <div className="flex flex-1 flex-col pb-5 pt-0.5">
+                            <p className="text-white text-sm font-medium leading-normal">Code Modified</p>
+                          </div>
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="text-primary material-symbols-outlined" style={{fontVariationSettings: "'FILL' 1, 'wght' 700"}}>check_circle</div>
+                          </div>
+                          <div className="flex flex-1 flex-col pt-0.5">
+                            <p className="text-white text-sm font-medium leading-normal">PR Opened <a className="inline-block rounded bg-primary/20 px-1.5 py-0.5 text-primary hover:bg-primary/30" href="#">#402</a></p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </main>
+                <footer className="mt-auto border-t border-[#223649] bg-[#101a23]">
+                  <div className="flex items-center px-4 py-3 gap-3">
+                    <label className="flex flex-col min-w-0 h-11 flex-1">
+                      <div className="flex w-full flex-1 items-stretch rounded-lg h-full">
+                        <div className="flex border-none bg-[#223649] items-center justify-center pl-3 rounded-l-lg border-r-0">
+                          <button className="flex items-center justify-center p-1.5">
+                            <span className="material-symbols-outlined text-[#90adcb]">attach_file</span>
+                          </button>
+                          <button className="flex items-center justify-center p-1.5">
+                            <span className="material-symbols-outlined text-[#90adcb]">add</span>
+                          </button>
+                        </div>
+                        <input className="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-white focus:outline-0 focus:ring-0 border-none bg-[#223649] focus:border-none h-full placeholder:text-[#90adcb] px-2 py-2 text-sm font-normal leading-normal" placeholder="Type a command..." value={inputValue} onChange={handleInputChange}/>
+                        <div className="flex border-none bg-[#223649] items-center justify-center pr-2 rounded-r-lg border-l-0">
+                          <button className="flex items-center justify-center rounded-lg h-8 w-8 bg-primary text-white">
+                            <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>send</span>
+                          </button>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // Screen 2: DeepResearchScreen (c6b815a6168949deb5dce4525aaf4cef)
+      const DeepResearchScreen = () => {
+        return (
+          <div className="font-display bg-background-dark text-white">
+            <NavMenu />
+            <div className="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+              <div className="layout-container flex h-full grow flex-col">
+                <header className="sticky top-0 z-10 flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 bg-background-dark/80 px-4 py-3 backdrop-blur-sm sm:px-6 md:px-8">
+                  <div className="flex items-center gap-4 text-white">
+                    <div className="size-6 text-primary">
+                      <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path></svg>
+                    </div>
+                    <h2 className="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Cloudflare Migration Assistant</h2>
+                  </div>
+                  <div className="flex flex-1 justify-end gap-4">
+                    <div className="flex gap-2">
+                      <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2">
+                        <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>ios_share</span>
+                        <span className="truncate">Export Report</span>
+                      </button>
+                    </div>
+                    <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar placeholder" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuBP7eLAnxDTmxeVNk8MVZ2F2Bx8bUcDo1ZAAa__KToq5FgzvzqSwk6YFQTl-qeYYj8zfcTAA7E6dkYj9u-5JYEFucECiu3GtZcAF4oy9I80wjhlvk3CQgj4dBJsfKxhGS2dEm9Ko2s2tGGNWLB3t6mI2YTs3NaIDrAnSeV4a4ENE3eRopXL_kD38JPwE5ooIqxp6rDvoWegihoBniwfSFy9YxjxVTtUdL3_GWxHCtJq9J7u0lkH4lt-sRE_VLcV6M8gw6cf5W7ydvg")'}}></div>
+                  </div>
+                </header>
+                <main className="flex-1 px-4 py-8 sm:px-6 md:px-8">
+                  <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-[240px_1fr_320px]">
+                    <aside className="hidden lg:block">
+                      <div className="sticky top-24">
+                        <h3 className="px-2 pb-4 text-sm font-semibold text-gray-400">RESEARCH STATUS</h3>
+                        <div className="grid grid-cols-[24px_1fr] gap-x-2">
+                          <div className="flex flex-col items-center gap-1 pt-1.5">
+                            <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>check_circle</span>
+                            <div className="w-[2px] bg-primary/30 h-full grow"></div>
+                          </div>
+                          <div className="flex flex-1 flex-col pb-6">
+                            <p className="text-white text-base font-medium leading-normal">Queued</p>
+                            <p className="text-gray-400 text-sm font-normal leading-normal">Status: Finished</p>
+                          </div>
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="w-[2px] bg-primary/30 h-1.5"></div>
+                            <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>check_circle</span>
+                            <div className="w-[2px] bg-primary/30 h-full grow"></div>
+                          </div>
+                          <div className="flex flex-1 flex-col pb-6">
+                            <p className="text-white text-base font-medium leading-normal">Brainstorming</p>
+                            <p className="text-gray-400 text-sm font-normal leading-normal">Status: Finished</p>
+                          </div>
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="w-[2px] bg-primary/30 h-1.5"></div>
+                            <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>check_circle</span>
+                            <div className="w-[2px] bg-primary/30 h-full grow"></div>
+                          </div>
+                          <div className="flex flex-1 flex-col pb-6">
+                            <p className="text-white text-base font-medium leading-normal">Gathering Intel</p>
+                            <p className="text-gray-400 text-sm font-normal leading-normal">Status: Finished</p>
+                          </div>
+                          <div className="flex flex-col items-center gap-1">
+                            <div className="w-[2px] bg-primary/30 h-1.5"></div>
+                            <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>check_circle</span>
+                            <div className="w-[2px] bg-primary/30 h-full grow"></div>
+                          </div>
+                          <div className="flex flex-1 flex-col pb-6">
+                            <p className="text-white text-base font-medium leading-normal">Synthesizing</p>
+                            <p className="text-gray-400 text-sm font-normal leading-normal">Status: Finished</p>
+                          </div>
+                          <div className="flex flex-col items-center gap-1 pb-1.5">
+                            <div className="w-[2px] bg-primary h-1.5"></div>
+                            <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>task_alt</span>
+                          </div>
+                          <div className="flex flex-1 flex-col">
+                            <p className="text-primary text-base font-bold leading-normal">Completed</p>
+                            <p className="text-primary/80 text-sm font-normal leading-normal">Status: Active</p>
+                          </div>
+                        </div>
+                      </div>
+                    </aside>
+                    <div className="min-w-0">
+                      <div className="flex flex-col gap-8 rounded-lg border border-white/10 bg-surface-dark p-6 sm:p-8">
+                        <div className="flex min-w-72 flex-col gap-2">
+                          <p className="text-white text-4xl font-black leading-tight tracking-[-0.033em]">Cloudflare Migration Strategy for Project X</p>
+                          <p className="text-[#90adcb] text-base font-normal leading-normal">Generated Report: Completed</p>
+                        </div>
+                        <p className="text-gray-300 text-base font-normal leading-relaxed">This report outlines the introduction, analysis of current infrastructure, proposed migration steps, and includes relevant code examples for the migration to Cloudflare.</p>
+                        <div className="h-px w-full bg-white/10"></div>
+                        <h2 className="text-white tracking-light text-[28px] font-bold leading-tight text-left">Code Examples</h2>
+                        <p className="text-gray-300 text-base font-normal leading-relaxed -mt-6">Utilize Cloudflare Workers for edge logic and request modification. The following is an example of a simple worker script to add a security header.</p>
+                        <div className="relative rounded-lg bg-black/50">
+                          <button className="absolute top-3 right-3 flex items-center gap-2 rounded-md bg-white/10 px-2 py-1 text-xs text-white hover:bg-white/20">
+                            <span className="material-symbols-outlined !text-sm" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>content_copy</span>
+                            Copy
+                          </button>
+                          <pre className="p-4 font-mono text-sm text-gray-300 overflow-x-auto"><code className="language-js">{`export default {
+  async fetch(request, env, ctx) {
+    const response = await fetch(request);
+    const newResponse = new Response(response.body, response);
+    
+    // Add a security header
+    newResponse.headers.set(
+      'Content-Security-Policy',
+      "default-src 'self';"
+    );
+    
+    return newResponse;
+  },
+};`}</code></pre>
+                        </div>
+                        <h2 className="text-white tracking-light text-[28px] font-bold leading-tight text-left">Cost Analysis</h2>
+                        <div className="overflow-x-auto rounded-lg border border-white/10">
+                          <table className="w-full min-w-[600px] text-left text-sm text-gray-300">
+                            <thead className="bg-white/5 text-xs uppercase text-gray-400">
+                              <tr>
+                                <th className="px-6 py-3" scope="col">Service</th>
+                                <th className="px-6 py-3" scope="col">Current Provider Cost</th>
+                                <th className="px-6 py-3" scope="col">Cloudflare Estimated Cost</th>
+                                <th className="px-6 py-3" scope="col">Savings</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr className="border-t border-white/10">
+                                <td className="px-6 py-4 font-medium text-white">Object Storage (Egress)</td>
+                                <td className="px-6 py-4">$150.00 / month</td>
+                                <td className="px-6 py-4">$35.00 / month (R2)</td>
+                                <td className="px-6 py-4 text-green-400">~76%</td>
+                              </tr>
+                              <tr className="border-t border-white/10">
+                                <td className="px-6 py-4 font-medium text-white">Edge Functions</td>
+                                <td className="px-6 py-4">$50.00 / month</td>
+                                <td className="px-6 py-4">$5.00 / month (Workers)</td>
+                                <td className="px-6 py-4 text-green-400">~90%</td>
+                              </tr>
+                              <tr className="border-t border-white/10">
+                                <td className="px-6 py-4 font-medium text-white">CDN &amp; WAF</td>
+                                <td className="px-6 py-4">$200.00 / month</td>
+                                <td className="px-6 py-4">$25.00 / month (Pro Plan)</td>
+                                <td className="px-6 py-4 text-green-400">~87.5%</td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                    <aside>
+                      <div className="sticky top-24 flex flex-col gap-6">
+                        <div className="rounded-lg border border-white/10 bg-surface-dark p-5">
+                          <h3 className="mb-4 text-base font-bold text-white">Sources Used</h3>
+                          <ul className="space-y-3">
+                            <li><a className="flex items-center gap-3 text-sm text-gray-300 hover:text-primary" href="#"><span className="material-symbols-outlined !text-xl text-primary/80" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>link</span>Cloudflare Workers Docs</a></li>
+                            <li><a className="flex items-center gap-3 text-sm text-gray-300 hover:text-primary" href="#"><span className="material-symbols-outlined !text-xl text-primary/80" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>link</span>R2 Storage API Reference</a></li>
+                            <li><a className="flex items-center gap-3 text-sm text-gray-300 hover:text-primary" href="#"><span className="material-symbols-outlined !text-xl text-primary/80" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>link</span>Cloudflare Pages Deployment</a></li>
+                            <li><a className="flex items-center gap-3 text-sm text-gray-300 hover:text-primary" href="#"><span className="material-symbols-outlined !text-xl text-primary/80" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>link</span>Terraform Provider for Cloudflare</a></li>
+                          </ul>
+                        </div>
+                        <div className="rounded-lg border border-white/10 bg-surface-dark p-5">
+                          <h3 className="mb-4 text-base font-bold text-white">Key Findings</h3>
+                          <ul className="space-y-3">
+                            <li className="flex items-start gap-3 text-sm text-gray-300"><span className="material-symbols-outlined !text-xl text-primary/80 mt-0.5" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>rocket_launch</span>Migration can reduce egress costs by ~30%.</li>
+                            <li className="flex items-start gap-3 text-sm text-gray-300"><span className="material-symbols-outlined !text-xl text-primary/80 mt-0.5" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>rocket_launch</span>Utilize Cloudflare Workers for edge logic.</li>
+                            <li className="flex items-start gap-3 text-sm text-gray-300"><span className="material-symbols-outlined !text-xl text-primary/80 mt-0.5" style={{ fontVariationSettings: "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24" }}>rocket_launch</span>R2 is recommended for object storage.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </aside>
+                  </div>
+                </main>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // Screen 3: GovernanceScreen (ca7ba637eb4d4117921c70eb9a0adb08)
+      const GovernanceScreen = () => {
+        return (
+          <div className="font-display bg-background-dark text-slate-300">
+            <NavMenu />
+            <div className="flex min-h-screen w-full flex-col bg-[#101922]">
+              <header className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+                <div className="flex items-center gap-4">
+                  <h1 className="text-xl font-bold text-white">Governance &amp; Drift Dashboard</h1>
+                  <div className="flex items-center gap-2 rounded-md bg-slate-800 px-3 py-1.5">
+                    <span className="material-symbols-outlined text-slate-400 !text-base">folder_managed</span>
+                    <span className="text-sm font-medium text-white">worker-auth-service</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-md bg-red-500/10 px-2 py-0.5 text-xs font-semibold text-red-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                      Drift Detected
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <button className="rounded-md border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">Edit Configuration</button>
+                  <button className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-blue-600">Sync Documentation</button>
+                </div>
+              </header>
+              <div className="flex flex-1 flex-col gap-6 overflow-y-auto p-6">
+                <div className="rounded-xl border border-slate-800 bg-slate-800/50">
+                  <div className="flex items-center justify-between border-b border-slate-800 p-4">
+                    <h2 className="text-base font-semibold text-white">Repository Health</h2>
+                  </div>
+                  <div className="grid grid-cols-1 divide-y divide-slate-800 sm:grid-cols-2 md:grid-cols-4 md:divide-x md:divide-y-0">
+                    <div className="p-4">
+                      <div className="text-sm text-slate-400">Health Score</div>
+                      <div className="mt-1 flex items-baseline gap-2">
+                        <span className="text-2xl font-bold text-orange-400">B+</span>
+                        <span className="text-lg font-medium text-slate-400">/ 85%</span>
+                      </div>
+                    </div>
+                    <div className="p-4">
+                      <div className="text-sm text-slate-400">Documented Bindings</div>
+                      <div className="mt-1 text-2xl font-bold text-white">12 / 15</div>
+                    </div>
+                    <div className="p-4">
+                      <div className="text-sm text-slate-400">Drift Detected</div>
+                      <div className="mt-1 text-2xl font-bold text-red-400">3 files</div>
+                    </div>
+                    <div className="p-4">
+                      <div className="text-sm text-slate-400">Security Flags</div>
+                      <div className="mt-1 text-2xl font-bold text-yellow-400">1</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="grid flex-1 grid-cols-1 gap-6 lg:grid-cols-[minmax(300px,1fr)_minmax(0,2fr)]">
+                  <div className="flex flex-col rounded-xl border border-slate-800 bg-slate-800/50">
+                    <div className="border-b border-slate-800 p-4">
+                      <h3 className="text-base font-semibold text-white">The Audit</h3>
+                    </div>
+                    <div className="flex-1 p-2">
+                      <ul className="space-y-0.5 font-mono text-sm">
+                        <li>
+                          <a className="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+                            <span className="material-symbols-outlined !text-base text-slate-500">folder</span>
+                            <span>.github</span>
+                          </a>
+                        </li>
+                        <li>
+                          <a className="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+                            <span className="material-symbols-outlined !text-base text-slate-500">folder</span>
+                            <span>src</span>
+                          </a>
+                          <ul className="ml-4 mt-0.5 space-y-0.5 border-l border-slate-700 pl-4">
+                            <li>
+                              <a className="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+                                <span className="material-symbols-outlined !text-base text-slate-500">description</span>
+                                <span>index.ts</span>
+                              </a>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>
+                          <a className="flex items-center justify-between gap-2 rounded-md bg-red-500/10 px-2 py-1.5 font-medium text-white ring-1 ring-red-500/30" href="#">
+                            <div className="flex items-center gap-2">
+                              <span className="material-symbols-outlined !text-base text-slate-500">description</span>
+                              <span>wrangler.jsonc</span>
+                            </div>
+                            <span className="rounded bg-red-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-red-400">Drift</span>
+                          </a>
+                        </li>
+                        <li>
+                          <a className="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+                            <span className="material-symbols-outlined !text-base text-slate-500">description</span>
+                            <span>package.json</span>
+                          </a>
+                        </li>
+                        <li>
+                          <a className="flex items-center gap-2 rounded-md px-2 py-1.5 text-slate-300 hover:bg-slate-700" href="#">
+                            <span className="material-symbols-outlined !text-base text-slate-500">description</span>
+                            <span>README.md</span>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="flex flex-col rounded-xl border border-slate-800 bg-slate-800/50">
+                    <div className="border-b border-slate-800 p-4">
+                      <h3 className="text-base font-semibold text-white">The Diff: <span className="text-slate-400">wrangler.jsonc</span></h3>
+                    </div>
+                    <div className="flex flex-1 flex-col overflow-hidden">
+                      <div className="grid grid-cols-2 border-b border-slate-700">
+                        <div className="px-4 py-2">
+                          <p className="text-sm font-medium text-slate-300">Current Documentation</p>
+                        </div>
+                        <div className="border-l border-slate-700 px-4 py-2">
+                          <p className="text-sm font-medium text-slate-300">Proposed AI-Generated Documentation</p>
+                        </div>
+                      </div>
+                      <div className="flex-1 overflow-auto font-mono text-xs">
+                        <div className="grid grid-cols-2">
+                          <div className="whitespace-pre-wrap p-4">
+                            <span className="text-slate-500">...</span><br />
+                            <span className="text-slate-500">  "kv_namespaces": [</span><br />
+                            <span className="text-slate-500">    &#123;</span><br />
+                            <span className="text-slate-500">      "binding": "SESSION_KV",</span><br />
+                            <span className="text-slate-500">      "id": "..."</span><br />
+                            <span className="text-slate-500">    &#125;</span><br />
+                            <span className="bg-diff-del"><span className="border-l-2 border-diff-del-line pl-2">    &#123;</span></span><br />
+                            <span className="bg-diff-del"><span className="border-l-2 border-diff-del-line pl-2">      "binding": "USER_KV",</span></span><br />
+                            <span className="bg-diff-del"><span className="border-l-2 border-diff-del-line pl-2">      "id": "..."</span></span><br />
+                            <span className="bg-diff-del"><span className="border-l-2 border-diff-del-line pl-2">    &#125;</span></span><br />
+                            <span className="text-slate-500">  ],</span><br />
+                            <span className="text-slate-500">...</span>
+                          </div>
+                          <div className="border-l border-slate-700 whitespace-pre-wrap p-4">
+                            <span className="text-slate-500">...</span><br />
+                            <span className="text-slate-500">  "kv_namespaces": [</span><br />
+                            <span className="text-slate-500">    &#123;</span><br />
+                            <span className="text-slate-500">      "binding": "SESSION_KV",</span><br />
+                            <span className="text-slate-500">      "id": "..."</span><br />
+                            <span className="text-slate-500">    &#125;,</span><br />
+                            <span className="bg-diff-add"><span className="border-l-2 border-diff-add-line pl-2">    &#123;</span></span><br />
+                            <span className="bg-diff-add"><span className="border-l-2 border-diff-add-line pl-2">      "//binding": "USER_KV",</span></span><br />
+                            <span className="bg-diff-add"><span className="border-l-2 border-diff-add-line pl-2">      "//description": "Stores user profile data.",</span></span><br />
+                            <span className="bg-diff-add"><span className="border-l-2 border-diff-add-line pl-2">      "//id": "..."</span></span><br />
+                            <span className="bg-diff-add"><span className="border-l-2 border-diff-add-line pl-2">    &#125;</span></span><br />
+                            <span className="text-slate-500">  ],</span><br />
+                            <span className="text-slate-500">...</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // Screen 4: StudioScreen (fc5da9b784c7487eb797de4ba34d477f)
+      const StudioScreen = () => {
+        return (
+          <div className="font-display bg-background-dark text-white">
+            <NavMenu />
+            <div className="flex flex-col h-screen">
+              <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#223649] px-4 py-2 flex-shrink-0">
+                <div className="flex items-center gap-4 text-white">
+                  <div className="text-primary size-5">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path>
+                    </svg>
+                  </div>
+                  <h2 className="text-white text-base font-bold leading-tight tracking-[-0.015em]">Studio Workspace</h2>
+                </div>
+                <div className="flex flex-1 justify-end items-center gap-6">
+                  <div className="flex gap-1">
+                    <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 w-8 hover:bg-[#223649] text-white/80 hover:text-white transition-colors">
+                      <span className="material-symbols-outlined text-lg">notifications</span>
+                    </button>
+                    <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 w-8 hover:bg-[#223649] text-white/80 hover:text-white transition-colors">
+                      <span className="material-symbols-outlined text-lg">forum</span>
+                    </button>
+                    <button className="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 w-8 hover:bg-[#223649] text-white/80 hover:text-white transition-colors">
+                      <span className="material-symbols-outlined text-lg">settings</span>
+                    </button>
+                  </div>
+                  <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="User avatar image" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuDIEZrPSBBA_9SPFduSGE2R3A8BJwd1_lZBeI2A_S37jSaorzmba7XPk9lm8JRd1idPXxXh0ZE1QQMsZAho_QATVIM7bmCNR-ATgl8XbQ-Qk4bv9_ZzCgc4HFBYtx4Tp-W-L9rUb1rs-PUtUyvOdBKktI0TzjMOjdBUuaawL1bLRLozILDiJHuw5ny4i_vZ1eQu9XRO-RIYx0VwQ-7yAWOGTC-LLtFhFM3Efr0DHW_SQBlL70pGxmo_vPR2fYv2_zfNJc7LEV7ebgU")'}}></div>
+                </div>
+              </header>
+              <div className="flex flex-1 min-h-0">
+                <aside className="w-[280px] flex flex-col flex-shrink-0 bg-[#0c131a] border-r border-[#223649]">
+                  <div className="p-4 border-b border-[#223649]">
+                    <h3 className="text-xs text-[#90adcb] font-semibold uppercase tracking-wider mb-2">Repository</h3>
+                    <div className="flex gap-3 items-center p-2 rounded-lg bg-[#101a23] hover:bg-[#223649] cursor-pointer">
+                      <div className="bg-center bg-no-repeat aspect-square bg-cover rounded-md size-8" data-alt="Cloudflare logo" style={{backgroundImage: 'url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQTEK9PlC9DK0BMRRNfM55LJJ_XZwz2xcS5ccYVokKOmhruZH8iZ3492Jnf55XekzDrGCrFoYUsxXoQ91BTRDlFmhp4zaBrgje4jL1upQJ98eFW5Ae8t8PRHwxBWds_cgi6r2vCnBNeSPuV9eUYgKE9skOhXain0mVnc0ZwIaVP9YLvYXPt5fIVTVHzFtTbMIowdVTbGw4GSEcMFkapFCq7u32d0TgfxHiwX4gw2qwkkNjvTDGk5ipBQRrH1RR2HH4-T6X9lULAVk")'}}></div>
+                      <div className="flex-1">
+                        <h1 className="text-white text-sm font-medium leading-normal">Cloudflare Migration</h1>
+                        <p className="text-[#90adcb] text-xs font-normal leading-normal">ACME Corp Repo</p>
+                      </div>
+                      <span className="material-symbols-outlined text-[#90adcb] text-xl">unfold_more</span>
+                    </div>
+                  </div>
+                  <div className="flex-1 p-4 overflow-y-auto">
+                    <h3 className="text-xs text-[#90adcb] font-semibold uppercase tracking-wider mb-2">Files</h3>
+                    <div className="flex flex-col gap-0.5 text-sm text-[#90adcb]">
+                      <div className="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer"><span className="material-symbols-outlined text-base">folder</span><span>.github</span></div>
+                      <div className="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer"><span className="material-symbols-outlined text-base">folder</span><span>node_modules</span></div>
+                      <div className="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer bg-[#223649]/50"><span className="material-symbols-outlined text-base">folder_open</span><span className="text-white">src</span></div>
+                      <div className="flex items-center gap-2 py-1 pl-6 pr-2 rounded hover:bg-[#223649] cursor-pointer"><span className="material-symbols-outlined text-base">folder</span><span>lib</span></div>
+                      <div className="flex items-center gap-2 py-1 pl-6 pr-2 rounded hover:bg-[#223649] cursor-pointer bg-[#223649]"><span className="material-symbols-outlined text-base text-white">folder_open</span><span className="text-white">workers</span></div>
+                      <div className="flex items-center justify-between py-1 pl-10 pr-2 rounded hover:bg-[#223649] cursor-pointer bg-primary/20">
+                        <div className="flex items-center gap-2"><span className="material-symbols-outlined text-base text-white">code</span><span className="text-white">auth.ts</span></div>
+                        <div className="flex items-center gap-1.5"><span className="size-1.5 rounded-full bg-red-500"></span><span className="size-1.5 rounded-full bg-yellow-500"></span></div>
+                      </div>
+                      <div className="flex items-center justify-between py-1 pl-10 pr-2 rounded hover:bg-[#223649] cursor-pointer"><div className="flex items-center gap-2"><span className="material-symbols-outlined text-base">code</span><span>cache.ts</span></div></div>
+                      <div className="flex items-center gap-2 py-1 px-2 rounded hover:bg-[#223649] cursor-pointer"><span className="material-symbols-outlined text-base">description</span><span>.gitignore</span></div>
+                      <div className="flex items-center justify-between py-1 px-2 rounded hover:bg-[#223649] cursor-pointer"><div className="flex items-center gap-2"><span className="material-symbols-outlined text-base">description</span><span>package.json</span></div><span className="size-1.5 rounded-full bg-blue-500"></span></div>
+                      <div className="flex items-center justify-between py-1 px-2 rounded hover:bg-[#223649] cursor-pointer"><div className="flex items-center gap-2"><span className="material-symbols-outlined text-base">description</span><span>wrangler.jsonc</span></div><span className="size-1.5 rounded-full bg-yellow-500"></span></div>
+                    </div>
+                  </div>
+                  <div className="p-4 border-t border-[#223649]">
+                    <h3 className="text-xs text-[#90adcb] font-semibold uppercase tracking-wider mb-2">Migration Pillars</h3>
+                    <div className="flex flex-col">
+                      <details className="flex flex-col border-t border-t-[#314d68] py-1.5 group" open=""><summary className="flex cursor-pointer items-center justify-between gap-6 py-1 list-none"><p className="text-white text-sm font-medium leading-normal">Authentication</p><span className="material-symbols-outlined text-white group-open:rotate-180 transition-transform text-xl">expand_more</span></summary><p className="text-[#90adcb] text-sm font-normal leading-normal pb-1">Ensure API keys and tokens are securely managed.</p></details>
+                      <details className="flex flex-col border-t border-t-[#314d68] py-1.5 group"><summary className="flex cursor-pointer items-center justify-between gap-6 py-1 list-none"><p className="text-white text-sm font-medium leading-normal">DNS Configuration</p><span className="material-symbols-outlined text-white group-open:rotate-180 transition-transform text-xl">expand_more</span></summary><p className="text-[#90adcb] text-sm font-normal leading-normal pb-1">Content for DNS Configuration pillar.</p></details>
+                      <details className="flex flex-col border-t border-t-[#314d68] py-1.5 group"><summary className="flex cursor-pointer items-center justify-between gap-6 py-1 list-none"><p className="text-white text-sm font-medium leading-normal">Worker Scripts</p><span className="material-symbols-outlined text-white group-open:rotate-180 transition-transform text-xl">expand_more</span></summary><p className="text-[#90adcb] text-sm font-normal leading-normal pb-1">Content for Worker Scripts pillar.</p></details>
+                    </div>
+                  </div>
+                </aside>
+                <main className="flex-1 flex flex-col min-w-0">
+                  <div className="flex-shrink-0 border-b border-[#223649]">
+                    <div className="flex px-4 gap-6">
+                      <a className="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-white py-3" href="#"><p className="text-sm font-bold leading-normal">Code</p></a>
+                      <a className="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#90adcb] hover:text-white py-3" href="#"><p className="text-sm font-bold leading-normal">Diff</p></a>
+                      <a className="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#90adcb] hover:text-white py-3" href="#"><p className="text-sm font-bold leading-normal">Config</p></a>
+                    </div>
+                  </div>
+                  <div className="flex items-center flex-shrink-0 px-4 py-2 bg-[#0c131a] border-b border-[#223649]">
+                    <div className="flex flex-wrap gap-1.5 text-sm">
+                      <a className="text-[#90adcb] hover:text-white" href="#">src</a><span className="text-[#90adcb]">/</span>
+                      <a className="text-[#90adcb] hover:text-white" href="#">workers</a><span className="text-[#90adcb]">/</span>
+                      <span className="text-white">auth.ts</span>
+                    </div>
+                  </div>
+                  <div className="flex-1 overflow-auto bg-[#101a23] font-mono text-sm">
+                    <div className="flex">
+                      <div className="flex-shrink-0 sticky top-0 bg-[#101a23]">
+                        <div className="gutter-line-number">1</div><div className="gutter-line-number">2</div><div className="gutter-line-number">3</div><div className="gutter-line-number">4</div>
+                        <div className="relative group">
+                          <div className="absolute left-1.5 top-1/2 -translate-y-1/2 h-full w-1 bg-yellow-500 rounded-full"></div>
+                          <div className="absolute -left-1 top-1/2 -translate-y-1/2 z-10 hidden group-hover:block bg-[#1a2937] p-3 rounded-lg border border-[#314d68] shadow-2xl w-64">
+                            <p className="text-white font-display text-sm mb-1">AI-detected issue:</p><p className="text-[#90adcb] font-display text-xs mb-3">Usage of `env.API_KEY` is not recommended. Use secrets for sensitive data.</p>
+                            <button className="w-full flex items-center justify-center rounded-md h-8 px-3 bg-primary text-white text-xs font-bold leading-normal font-display"><span className="truncate">Apply Fix</span></button>
+                          </div>
+                          <div className="gutter-line-number">5</div>
+                        </div>
+                        <div className="gutter-line-number">6</div><div className="gutter-line-number">7</div><div className="gutter-line-number">8</div><div className="gutter-line-number">9</div>
+                        <div className="relative group">
+                          <div className="absolute left-1.5 top-1/2 -translate-y-1/2 h-full w-1 bg-red-500 rounded-full"></div>
+                          <div className="absolute -left-1 top-1/2 -translate-y-1/2 z-10 hidden group-hover:block bg-[#1a2937] p-3 rounded-lg border border-[#314d68] shadow-2xl w-64">
+                            <p className="text-white font-display text-sm mb-1">AI-detected blocker:</p><p className="text-[#90adcb] font-display text-xs mb-3">Hardcoded credentials found. This is a major security vulnerability.</p>
+                            <button className="w-full flex items-center justify-center rounded-md h-8 px-3 bg-primary text-white text-xs font-bold leading-normal font-display"><span className="truncate">Apply Fix</span></button>
+                          </div>
+                          <div className="gutter-line-number">10</div>
+                        </div>
+                        <div className="gutter-line-number">11</div><div className="gutter-line-number">12</div>
+                      </div>
+                      <div className="flex-1 pr-4">
+                        <div className="code-line-content"><span className="code-keyword">export</span> <span className="code-keyword">default</span> &#123;</div>
+                        <div className="code-line-content"> <span className="code-keyword">async</span> <span className="code-function">fetch</span>(<span className="code-variable">request</span>, <span className="code-variable">env</span>) &#123;</div>
+                        <div className="code-line-content"> <span className="code-comment">// Authenticate the request</span></div>
+                        <div className="code-line-content"> <span className="code-keyword">const</span> <span className="code-variable">headers</span> = <span className="code-variable">request</span>.<span className="code-variable">headers</span>;</div>
+                        <div className="code-line-content"> <span className="code-keyword">const</span> <span className="code-variable">apiKey</span> = <span className="code-variable">env</span>.<span className="code-variable">API_KEY</span>;</div>
+                        <div className="code-line-content"></div>
+                        <div className="code-line-content"> <span className="code-keyword">if</span> (<span className="code-variable">headers</span>.<span className="code-function">get</span>(<span className="code-string">'X-API-Key'</span>) !== <span className="code-variable">apiKey</span>) &#123;</div>
+                        <div className="code-line-content"> <span className="code-keyword">return</span> <span className="code-keyword">new</span> <span className="code-function">Response</span>(<span className="code-string">'Unauthorized'</span>, &#123; <span className="code-variable">status</span>: <span className="code-number">401</span> &#125;);</div>
+                        <div className="code-line-content">    &#125;</div>
+                        <div className="code-line-content"> <span className="code-keyword">const</span> <span className="code-variable">password</span> = <span className="code-string">"p@ssword123"</span>; <span className="code-comment">// TODO: Remove this!</span></div>
+                        <div className="code-line-content"> <span className="code-keyword">return</span> <span className="code-keyword">new</span> <span className="code-function">Response</span>(<span className="code-string">'Authenticated'</span>);</div>
+                        <div className="code-line-content">  &#125;,</div>
+                        <div className="code-line-content">&#125;;</div>
+                      </div>
+                    </div>
+                  </div>
+                </main>
+                <aside className="w-[380px] flex flex-col flex-shrink-0 bg-[#0c131a] border-l border-[#223649]">
+                  <div className="flex-shrink-0 p-4 border-b border-[#223649]"><h3 className="text-sm font-semibold text-white">AI Assistant</h3></div>
+                  <div className="flex-1 p-4 flex flex-col gap-6 overflow-y-auto">
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 size-7 flex items-center justify-center rounded-full bg-[#223649]"><span className="material-symbols-outlined text-[#90adcb] text-base">psychology</span></div>
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-white mb-2">Analyzing `wrangler.jsonc` for deprecated fields...</p>
+                        <details className="text-sm text-[#90adcb] group"><summary className="cursor-pointer list-none flex items-center gap-1"><span className="font-medium">Reasoning</span><span className="material-symbols-outlined text-base group-open:hidden">arrow_drop_down</span><span className="material-symbols-outlined text-base hidden group-open:inline">arrow_drop_up</span></summary><div className="mt-2 pl-4 border-l border-[#314d68] text-xs space-y-1"><p>Querying Cloudflare Docs for latest `wrangler.json` schema...</p><p>Reading local `wrangler.jsonc` file...</p><p>Comparing schema versions and identifying deprecated keys...</p></div></details>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 size-7 flex items-center justify-center rounded-full bg-primary/20"><span className="material-symbols-outlined text-primary text-base">auto_awesome</span></div>
+                      <div className="flex-1">
+                        <p className="text-sm text-white mb-2">I found a potential issue in <code className="text-xs bg-[#223649] py-0.5 px-1 rounded">wrangler.jsonc</code>. The `type` field is deprecated. Here is a suggested fix:</p>
+                        <div className="bg-[#101a23] border border-[#314d68] rounded-lg overflow-hidden">
+                          <div className="px-3 py-1 bg-[#223649] text-xs text-[#90adcb]">wrangler.jsonc</div>
+                          <div className="p-3 font-mono text-xs"><pre className="text-red-400">-  "type": "webpack",</pre><pre className="text-green-400">+  "main": "./dist/worker.js",</pre></div>
+                        </div>
+                        <button className="mt-3 w-full flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90"><span className="truncate">Dispatch Engineer to Apply Fix</span></button>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex-shrink-0 p-4 border-t border-[#223649]">
+                    <div className="relative">
+                      <input className="w-full h-10 bg-[#101a23] border border-[#314d68] rounded-lg pl-4 pr-10 text-sm text-white placeholder:text-[#90adcb] focus:ring-2 focus:ring-primary focus:border-primary" placeholder="Ask about your Cloudflare migration..." type="text" />
+                      <button className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center size-7 rounded-lg bg-[#223649] hover:bg-primary text-white"><span className="material-symbols-outlined text-lg">arrow_upward</span></button>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      const App = () => {
+        return (
+          <MemoryRouter>
+            <Routes>
+              <Route path="/" element={<AgentActionScreen />} />
+              <Route path="/research" element={<DeepResearchScreen />} />
+              <Route path="/governance" element={<GovernanceScreen />} />
+              <Route path="/studio" element={<StudioScreen />} />
+            </Routes>
+          </MemoryRouter>
+        );
+      };
+
+      const container = document.getElementById('root');
+      const root = createRoot(container);
+      root.render(<App />);
+
+    </script>
+</body>
+</html>

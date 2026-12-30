@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PRD &amp; Architecture Studio: File Update with Diff</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec5b",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102216",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+      .material-symbols-outlined.fill {
+        font-variation-settings: 'FILL' 1;
+      }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-white">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<div class="flex h-full grow">
+<!-- Side Navigation Bar -->
+<aside class="flex flex-col justify-between bg-[#112217] p-4 w-64 border-r border-white/10">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="CodeAI platform logo abstract design" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARQk6rutBbRgQwp64MSzRKIPaAwnEnCuB2JQfRFYngg-xK64dQ7Ol4w4CWLQdtehhSAYPuS5QHyWOVGR8q6nZAvB_er50ds8MlWfv6Ka6DWgAsNVR3TmxRah_cuPQTpaaQMuVSncstdPOHukLkMq_jCF7devcNXj5rseSvjFVYiOC2mZ5iqc-H9Z0529npiPfiMzaFhhSmnCsHJlkYqEmMt_hwmiuY8-6zN5INUZCH0TaAhzN5PQ1lsMpz3Eh3P84yrKooYnPHFfE");'></div>
+<div class="flex flex-col">
+<h1 class="text-white text-base font-medium leading-normal">CodeAI</h1>
+<p class="text-[#92c9a4] text-sm font-normal leading-normal">AI Developer Platform</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-white text-[24px]">home</span>
+<p class="text-white text-sm font-medium leading-normal">Home</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-white text-[24px]">folder</span>
+<p class="text-white text-sm font-medium leading-normal">Projects</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/20" href="#">
+<span class="material-symbols-outlined text-primary text-[24px] fill">code_blocks</span>
+<p class="text-primary text-sm font-medium leading-normal">Studio</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-white text-[24px]">settings</span>
+<p class="text-white text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/10 transition-colors" href="#">
+<span class="material-symbols-outlined text-white text-[24px]">help</span>
+<p class="text-white text-sm font-medium leading-normal">Help</p>
+</a>
+</nav>
+</div>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-[#112217] text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">New Project</span>
+</button>
+</aside>
+<!-- Main Content Area -->
+<main class="flex flex-1 flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-white/10 px-10 py-3">
+<div class="flex items-center gap-4 text-white">
+<span class="material-symbols-outlined text-primary text-2xl">electric_bolt</span>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">PRD &amp; Architecture Studio</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Overview</a>
+<a class="text-primary text-sm font-medium leading-normal" href="#">PRD &amp; Chat</a>
+<a class="text-white/70 hover:text-white text-sm font-medium leading-normal transition-colors" href="#">Architecture</a>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-[#112217] text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Commit Changes</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-white/10 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-white text-[20px]">notifications</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-white/10 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<span class="material-symbols-outlined text-white text-[20px]">chat_bubble</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar with a colorful gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD5ncRsowwrYTIKS7ey-mOrkTkvndKiIglHiqWivlX0MHQwR38kgQqPMdmmOd63r08HHpP74bQIQVAIdKNKMRK4RbX8Uze_aJMF_N558KebwFt9-jtaywrWoWs2k6ys8lmTlcUi7QpCXRMY7pqAvhPVekMCREf_8S4doW5R8W8DYUUE2Ba89H3BPl_q0srlqqHRuKtHwYmvS0pbF2jEG05E1eBcr8nxpK15TR0mgdYxA-uwuXQYOpX1fScEnS3AlImO8cNzJHY6fTU");'></div>
+</div>
+</div>
+</header>
+<!-- Three-Panel Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Panel: PRD & Chat -->
+<div class="flex w-1/3 flex-col border-r border-white/10">
+<div class="flex flex-1 flex-col justify-between p-4 gap-4">
+<div class="flex-1 space-y-4 overflow-y-auto">
+<h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">PRD &amp; Chat</h3>
+<!-- User Message -->
+<div class="flex gap-3 p-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="User avatar with a colorful gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDWM8RRFqPtAWARoOR33eGHBdBgbXcBUHW9HD187TLeBmq5s87GNjY9Zazycuntjw1hy08VPiLJfA0tZ9eoYh9SQUO2t89EwJUEgDRzZGzbQrNs7rBXzWog6xFYzUTttn64yAAm8ouvS8xLZeLUa2gBp6wKSlzMIUUe_9Ul-n1zluuGdbMv8Yj-p9jpK38lAL9znrFiKGhrPw0vknWZNPwybzD9SoSiDg4LhRMtSCxeiPlcenWFDrmcUrJgFPK8eBuWuHiMoJDFk0s");'></div>
+<div class="flex flex-1 flex-col items-stretch gap-2">
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-3">
+<p class="text-white text-base font-bold leading-tight">You</p>
+<p class="text-[#92c9a4] text-sm font-normal leading-normal">3:44 PM</p>
+</div>
+<p class="text-white text-base font-normal leading-normal">Please add a basic health check endpoint to the API. It should return a 200 OK with a simple JSON object.</p>
+</div>
+</div>
+</div>
+<!-- Agent Message -->
+<div class="flex gap-3 p-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="AI agent avatar with green accents" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCV--3_BPirREJajsiXyfSMGyvZcc8agGDl4jB6oSNSJXob43Ttp01M876MIcpHygtCbJviiwdfXCV7qE5XIR0AoGZQ8kANmDcCk0PFqJR7AD0vVCjkyjauAgAniE-IqM_K6swCnK6GXCcswOYN7xB4wz9SC_ZmbIOmh062zbd_qlR7KTqe-CZ8GXrI98qFmC-EXHMDv_TqrT9_5GX3vdFByVIu4I0zXXHj3XIzxQ0pCkWrEZ1AEZPB5oAM1DXnlH1VMBFLvJBUlac");'></div>
+<div class="flex flex-1 flex-col items-stretch gap-2">
+<div class="flex flex-col gap-1">
+<div class="flex flex-wrap items-center gap-3">
+<p class="text-white text-base font-bold leading-tight">Agent</p>
+<p class="text-[#92c9a4] text-sm font-normal leading-normal">3:45 PM</p>
+</div>
+<p class="text-white/90 text-base font-normal leading-normal">Applied feedback to <code class="bg-white/10 text-primary px-1.5 py-0.5 rounded-md text-sm cursor-pointer">health.ts</code></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Composer -->
+<div class="flex items-center px-4 py-3 gap-3 @container">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0" data-alt="User avatar with a colorful gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCRZ4j_9__VBm7j9ycPHdK4GJSLF7ALFAYNyvoOo9QR6aZnJEAC1OmEXst9ssB1XUcDTNAWb7bZfOktuaJ1V-JwOUsdHLg85b5VBfS4gGeH3i8dV1bT3f0bxjT3p6JES0y6cwf7hQ7zrD1pEOTqhGlawieHqWhxYBpn85n767l8mA1PoA81X_PkSY4_CdBzCmuHROxQ6iddh6osR7cvYJ-Qn-66s0vOmXqhqjZpKU-493N-skbHu8kCQ9F59uVFdEUy0o9-fTdfpt8");'></div>
+<label class="flex flex-col min-w-40 h-12 flex-1">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-[#23482f] focus:border-none h-full placeholder:text-[#92c9a4] px-4 rounded-r-none border-r-0 pr-2 text-base font-normal leading-normal" placeholder="Type your feedback or command..." value=""/>
+<div class="flex border-none bg-[#23482f] items-center justify-center pr-4 rounded-r-lg border-l-0 !pr-2">
+<div class="flex items-center gap-4 justify-end">
+<div class="flex items-center gap-1">
+<button class="flex items-center justify-center p-1.5 text-[#92c9a4] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="flex items-center justify-center p-1.5 text-[#92c9a4] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+<button class="min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-8 px-4 bg-primary text-[#112217] text-sm font-medium leading-normal hidden @[480px]:block">
+<span class="truncate">Send</span>
+</button>
+</div>
+</div>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Center Panel: Diff Viewer -->
+<div class="flex w-1/3 flex-col bg-black/20 border-r border-white/10">
+<div class="flex items-center justify-between border-b border-white/10 p-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">description</span>
+<div class="flex flex-col">
+<h4 class="text-white font-semibold">health.ts</h4>
+<p class="text-white/50 text-xs">src/api/routes/health.ts</p>
+</div>
+</div>
+<button class="text-white/70 hover:text-white transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 font-mono text-sm">
+<pre class="whitespace-pre-wrap leading-relaxed"><code><span class="text-gray-500">1 </span><span class="text-purple-400">import</span> { Router } <span class="text-purple-400">from</span> <span class="text-green-400">'express'</span>;
+<span class="text-gray-500">2 </span>
+<span class="text-gray-500">3 </span><span class="text-purple-400">const</span> router = Router();
+<span class="text-gray-500">4 </span>
+<span class="text-gray-500">5 </span><span class="bg-red-500/10 text-red-300">- // TODO: Implement health check</span>
+<div class="bg-primary/10 border-l-2 border-primary"><span class="text-gray-500 ml-2">6 </span><span class="text-green-300">+ router.get('/', (req, res) =&gt; {</span>
+<span class="text-gray-500 ml-2">7 </span><span class="text-green-300">+  res.status(200).json({ status: 'ok' });</span>
+<span class="text-gray-500 ml-2">8 </span><span class="text-green-300">+ });</span>
+</div>
+<span class="text-gray-500">9 </span>
+<span class="text-gray-500">10 </span><span class="text-purple-400">export default</span> router;
+<span class="text-gray-500">11 </span>
+<span class="text-gray-500">12 </span>
+<span class="text-gray-500">13 </span>
+<span class="text-gray-500">14 </span>
+</code></pre>
+</div>
+</div>
+<!-- Right Panel: Architecture -->
+<div class="flex w-1/3 flex-col">
+<div class="p-4 border-b border-white/10">
+<h3 class="text-white text-base font-bold leading-tight">Live Architecture Preview</h3>
+</div>
+<div class="flex-1 overflow-y-auto p-4 text-sm">
+<ul class="space-y-1">
+<li>
+<div class="flex items-center gap-2 p-1 rounded-md">
+<span class="material-symbols-outlined text-white/70 text-base">expand_more</span>
+<span class="material-symbols-outlined text-yellow-400 text-base">folder</span>
+<span>src</span>
+</div>
+<ul class="pl-6 space-y-1 mt-1">
+<li>
+<div class="flex items-center gap-2 p-1 rounded-md">
+<span class="material-symbols-outlined text-white/70 text-base">expand_more</span>
+<span class="material-symbols-outlined text-yellow-400 text-base">folder</span>
+<span>api</span>
+</div>
+<ul class="pl-6 space-y-1 mt-1">
+<li>
+<div class="flex items-center gap-2 p-1 rounded-md">
+<span class="material-symbols-outlined text-white/70 text-base">expand_more</span>
+<span class="material-symbols-outlined text-yellow-400 text-base">folder</span>
+<span>routes</span>
+</div>
+<ul class="pl-6 space-y-1 mt-1">
+<li class="bg-primary/20 rounded-md">
+<div class="flex items-center gap-2 p-1 rounded-md relative">
+<div class="absolute left-[-11px] top-1/2 -translate-y-1/2 size-1.5 bg-primary rounded-full"></div>
+<span class="material-symbols-outlined text-cyan-400 text-base">code</span>
+<span class="text-primary">health.ts</span>
+</div>
+</li>
+<li>
+<div class="flex items-center gap-2 p-1 rounded-md">
+<span class="material-symbols-outlined text-cyan-400 text-base">code</span>
+<span>users.ts</span>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<div class="flex items-center gap-2 p-1 rounded-md">
+<span class="invisible material-symbols-outlined text-white/70 text-base">chevron_right</span>
+<span class="material-symbols-outlined text-cyan-400 text-base">code</span>
+<span>index.ts</span>
+</div>
+</li>
+</ul>
+</li>
+<li>
+<div class="flex items-center gap-2 p-1 rounded-md">
+<span class="invisible material-symbols-outlined text-white/70 text-base">chevron_right</span>
+<span class="material-symbols-outlined text-cyan-400 text-base">code</span>
+<span>package.json</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

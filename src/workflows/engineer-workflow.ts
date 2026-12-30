@@ -23,31 +23,35 @@ export class EngineerWorkflow extends WorkflowEntrypoint<Env, EngineerParams> {
         const ai = this.env.AI;
         const kv = this.env.QUESTIONS_KV; // Reusing KV for status updates if needed
 
-        // Extract Owner/Repo
-        const match = repoUrl.match(/github\.com\/([^\/]+)\/([^\/]+)/);
-        if (!match) throw new Error("Invalid GitHub URL");
-        const owner = match[1];
-        const repo = match[2];
-        const token = this.env.GITHUB_TOKEN;
-
-        const updateStatus = async (status: string, message: string) => {
-            await step.do(`status-${status}-${Date.now()}`, async () => {
-                // We can re-use the research status key or a new key
-                // For now, let's just log. In a real app we'd emit an event.
-                console.log(`[Engineer] ${status}: ${message}`);
-            });
+        // Helper for emitting events
+        const emit = async (nodeId: string, label: string, status: "pending" | "running" | "completed" | "error", output?: any) => {
+            const { emitWorkflowEvent } = await import('../utils/workflow-events');
+            await emitWorkflowEvent(this.env, sessionId, { nodeId, label, status, output });
         };
 
+        // Extract Owner/Repo
+        const match = repoUrl.match(/github\.com\/([^\/]+)\/([^\/]+)/);
+        if (!match) {
+            const error = "Invalid GitHub URL";
+            await emit("error", "Validation", "error", { error });
+            throw new Error(error);
+        }
+        const owner = match[1];
+        const repo = match[2];
+        // const token = this.env.GITHUB_TOKEN; // No longer needed as a separate const, used directly
+
+        // Removed updateStatus helper
+
         try {
-            // Step 1: Init Workspace
-            await updateStatus('init', 'Validating workspace');
+            // Step 1: Init & Fetch
+            await emit("step_1_init", "Initializing Workspace", "running");
             const defaultBranch = await step.do('get-default-branch', async () => {
                 return await github.getDefaultBranch(this.env, owner, repo);
             });
 
             // If currentCode missing, fetch it
             if (!currentCode) {
-                await updateStatus('fetch', `Fetching ${filePath}`);
+                await emit("step_1_fetch", "Fetching File Content", "running");
                 currentCode = await step.do('fetch-file', async () => {
                     try {
                         return await github.fetchGitHubFile(this.env, owner, repo, filePath);
@@ -57,9 +61,10 @@ export class EngineerWorkflow extends WorkflowEntrypoint<Env, EngineerParams> {
                     }
                 });
             }
+            await emit("step_1_init", "Workspace Ready", "completed", { defaultBranch });
 
             // Step 2: Plan Changes (AI)
-            await updateStatus('planning', 'Generating code fix');
+            await emit("step_2_plan", "Generating Code Fix", "running");
             const plan = await step.do('plan-changes', async () => {
                 const prompt = `
                     You are a Senior Software Engineer.
@@ -90,9 +95,10 @@ export class EngineerWorkflow extends WorkflowEntrypoint<Env, EngineerParams> {
                     schema
                 );
             });
+            await emit("step_2_plan", "Code Generated", "completed", { prTitle: plan.prTitle });
 
             // Step 3: Execute Git Ops
-            await updateStatus('executing', 'Pushing changes to GitHub');
+            await emit("step_3_exec", " pushing Changes to GitHub", "running");
             const prUrl = await step.do('git-ops', async () => {
                 const baseSha = await github.getRef(this.env, owner, repo, `heads/${defaultBranch}`);
 
@@ -118,8 +124,8 @@ export class EngineerWorkflow extends WorkflowEntrypoint<Env, EngineerParams> {
                         const url = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}?ref=${branchName}`;
                         const res = await fetch(url, {
                             headers: {
-                                Authorization: `Bearer ${token}`,
-                                "User-Agent": "Cloudflare-Worker-MCP"
+                                Authorization: `Bearer ${this.env.GITHUB_TOKEN}`,
+                                "User-Agent": "Ask-Cloudflare-MCP"
                             }
                         });
                         if (res.ok) {
@@ -155,7 +161,7 @@ export class EngineerWorkflow extends WorkflowEntrypoint<Env, EngineerParams> {
                 return pr.html_url;
             });
 
-            await updateStatus('complete', `PR Created: ${prUrl}`);
+            await emit("step_3_exec", "PR Created", "completed", { prUrl });
 
             return {
                 success: true,
@@ -163,10 +169,12 @@ export class EngineerWorkflow extends WorkflowEntrypoint<Env, EngineerParams> {
             };
 
         } catch (error) {
+            const msg = error instanceof Error ? error.message : String(error);
+            await emit("error", "Workflow Failed", "error", { error: msg });
             console.error("Engineer Workflow Failed:", error);
             return {
                 success: false,
-                error: error instanceof Error ? error.message : String(error)
+                error: msg
             };
         }
     }

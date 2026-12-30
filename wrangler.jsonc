@@ -55,8 +55,9 @@
 		"DEFAULT_MODEL_RERANKER": "@cf/baai/bge-reranker-base",
 		"AI_GATEWAY_NAME": "ask-cloudflare-mcp"
 	},
+	// Only the browser files. The rest of public/ is build output that can hold a copy of .dev.vars.
 	"assets": {
-		"directory": "public",
+		"directory": "public/client",
 		"binding": "ASSETS",
 		"not_found_handling": "single-page-application"
 	},
@@ -79,24 +80,28 @@
 			{
 				"name": "SANDBOX",
 				"class_name": "Sandbox"
+			},
+			{
+				"name": "SESSION_DO",
+				"class_name": "SessionDO"
 			}
 		]
 	},
 	"browser": {
 		"binding": "BROWSER"
 	},
-	"containers": [
-		{
-			"name": "ask-cloudflare-mcp-repo-analyzer",
-			"image": "./containers/repo-analyzer/Dockerfile",
-			"class_name": "RepoAnalyzerContainerConfig"
-		},
-		{
-			"name": "ask-cloudflare-mcp-sandbox",
-			"image": "./containers/sandbox/Dockerfile",
-			"class_name": "Sandbox"
-		}
-	],
+	// "containers": [
+	// 	{
+	// 		"name": "ask-cloudflare-mcp-repo-analyzer",
+	// 		"image": "./containers/repo-analyzer/Dockerfile",
+	// 		"class_name": "RepoAnalyzerContainerConfig"
+	// 	},
+	// 	{
+	// 		"name": "ask-cloudflare-mcp-sandbox",
+	// 		"image": "./containers/sandbox/Dockerfile",
+	// 		"class_name": "Sandbox"
+	// 	}
+	// ],
 	"migrations": [
 		{
 			"tag": "v1",
@@ -109,6 +114,12 @@
 			"new_sqlite_classes": [
 				"Sandbox",
 				"ChatAgent"
+			]
+		},
+		{
+			"tag": "v3",
+			"new_sqlite_classes": [
+				"SessionDO"
 			]
 		}
 	],
@@ -136,6 +147,11 @@
 		]
 	},
 	"workflows": [
+		{
+			"binding": "ARCHITECT_WORKFLOW",
+			"name": "ask-cloudflare-architect-workflow",
+			"class_name": "ArchitectWorkflow"
+		},
 		{
 			"binding": "RESEARCH_WORKFLOW",
 			"name": "ask-cloudflare-research-workflow",

@@ -7,8 +7,9 @@
     "dev": "concurrently \"bunx wrangler dev\" \"cd frontend && bun run dev\"",
     "dev:backend": "bunx wrangler dev",
     "dev:frontend": "cd frontend && bun run dev",
-    "build": "echo 'No build step needed for this worker setup'",
-    "build:frontend": "cd frontend && bun install && bun run build",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend && bun install && bun run build && cd .. && npm run check:assets",
+    "check:assets": "bun scripts/check-public-assets.ts",
     "generate:migration": "bunx drizzle-kit generate",
     "migrate:remote": "bunx wrangler d1 migrations apply DB --remote",
     "migrate:local": "bunx wrangler d1 migrations apply DB --local",
@@ -21,6 +22,7 @@
     "test:api:deployed": "scripts/tests/.venv/bin/python scripts/tests/test_comprehensive.py --env deployed",
     "test:health": "scripts/tests/.venv/bin/python scripts/tests/test_endpoints.py --health",
     "test:ai-gateway": "scripts/tests/.venv/bin/python scripts/tests/test_ai_gateway.py",
+    "test:studio": "scripts/tests/.venv/bin/python scripts/tests/test_studio_backend.py",
     "check:structure": "bun scripts/tests/utils/check-backend-structure.ts",
     "tree:src": "tree src",
     "tree:frontend": "tree frontend",
@@ -53,6 +55,7 @@
     "hono": "^4.6.14",
     "mustache": "^4.2.0",
     "openai": "^6.10.0",
+    "yaml": "^2.8.2",
     "zod": "^3.23.8"
   },
   "devDependencies": {
