@@ -9,6 +9,7 @@ import { ResearchWorkflow } from "./workflows/research-workflow";
 import browserRender from "./mcp/tools/browserRenderApi";
 import sessionRoutes from "./routes/session";
 import containerRoutes from "./routes/container";
+import { requireApiKey } from "./utils/require-api-key";
 
 
 
@@ -18,22 +19,7 @@ const app = new OpenAPIHono<{ Bindings: Env }>();
 app.use("/*", cors());
 
 // Auth middleware
-app.use("/api/*", async (c, next) => {
-  const apiKey = c.req.header("x-api-key") || c.req.query("key");
-  const validKey = c.env.WORKER_API_KEY;
-
-  // Bypass if no key configured (for safety/dev, though user said they set it)
-  // or if key matches
-  if (validKey && apiKey !== validKey) {
-    return c.json({ error: "Unauthorized: Invalid API Key" }, 401);
-  }
-
-  if (validKey && !apiKey) {
-    return c.json({ error: "Unauthorized: Missing API Key" }, 401);
-  }
-
-  await next();
-});
+app.use("/api/*", requireApiKey as never);
 
 // API routes
 app.route("/api", apiRoutes);

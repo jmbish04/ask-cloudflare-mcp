@@ -46,7 +46,6 @@
 	"vars": {
 		"MCP_API_URL": "https://docs.mcp.cloudflare.com/mcp",
 		"WORKER_URL": "https://ask-cloudflare-mcp.hacolby.workers.dev",
-		// "WORKER_API_KEY": "dev-api-key", -- This is set as a secret
 		"GEMINI_MODEL": "gemini-3-pro-preview",
 		"OPENAI_MODEL": "gpt-5.1",
 		"DEFAULT_MODEL_REASONING": "@cf/meta/llama-4-scout-17b-16e-instruct",
@@ -55,6 +54,13 @@
 		"DEFAULT_MODEL_RERANKER": "@cf/baai/bge-reranker-base",
 		"AI_GATEWAY_NAME": "ask-cloudflare-mcp"
 	},
+	"secrets_store_secrets": [
+		{
+			"binding": "WORKER_API_KEY",
+			"store_id": "8c42fa70938644e0a8a109744467375f",
+			"secret_name": "WORKER_API_KEY"
+		}
+	],
 	// Only the browser files. The rest of public/ is build output that can hold a copy of .dev.vars.
 	"assets": {
 		"directory": "public/client",
