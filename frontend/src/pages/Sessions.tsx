@@ -49,6 +49,7 @@ export const Sessions = () => {
       setSessions(data.sessions);
     } catch (err) {
       console.error(err);
+      setError('Could not load the sessions. Try again.');
     } finally {
       setLoading(false);
     }
