@@ -1,5 +1,6 @@
 import { Card, Button, Link } from "@heroui/react";
 import { useState } from "react";
+import { fetchWithAuth } from "../utils/api";
 
 export const LandingPage = () => {
     const [healthStatus, setHealthStatus] = useState<any>(null);
@@ -8,7 +9,7 @@ export const LandingPage = () => {
     const checkHealth = async () => {
 
         try {
-            const res = await fetch('/api/health');
+            const res = await fetchWithAuth('/api/health');
             const data = await res.json();
             setHealthStatus(data);
         } catch (e) {

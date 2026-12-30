@@ -31,6 +31,7 @@ interface SessionDetails {
 export const Sessions = () => {
   const [sessions, setSessions] = useState<Session[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [selectedSession, setSelectedSession] = useState<Session | null>(null);
   const [sessionDetails, setSessionDetails] = useState<SessionDetails | null>(null);
@@ -39,7 +40,12 @@ export const Sessions = () => {
   const fetchSessions = async () => {
     try {
       const res = await fetchWithAuth('/api/sessions?limit=20');
+      if (!res.ok) {
+        setError(res.status === 401 ? 'Enter your API key on the Docs page to see the sessions.' : `The server answered with error ${res.status}.`);
+        return;
+      }
       const data = await res.json();
+      setError('');
       setSessions(data.sessions);
     } catch (err) {
       console.error(err);
@@ -96,6 +102,8 @@ export const Sessions = () => {
           </div>
           {loading ? (
             <div className="flex justify-center p-4"><Spinner /></div>
+          ) : error ? (
+            <div role="alert" className="p-4 text-center">{error}</div>
           ) : sessions.length === 0 ? (
             <div className="p-4 text-center text-default-500">No sessions found</div>
           ) : (
