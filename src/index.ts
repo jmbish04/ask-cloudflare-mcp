@@ -20,10 +20,11 @@ app.use("/*", cors());
 
 // Auth middleware
 app.use("/api/*", requireApiKey as never);
+app.use("/ws", requireApiKey as never);
 
 // API routes
 app.route("/api", apiRoutes);
-app.route("/api/health", healthRoutes);
+app.route("/api", healthRoutes); // its paths already start with /health
 
 app.route("/api/browser", browserRender);
 app.route("/api/session", sessionRoutes);
