@@ -1,4 +1,5 @@
-export const getApiKey = () => localStorage.getItem('mcp_api_key') || import.meta.env.VITE_API_KEY || 'dev-api-key';
+// Never read the key from import.meta.env: Vite writes such a value into the public page code.
+export const getApiKey = () => localStorage.getItem('mcp_api_key') || 'dev-api-key';
 export const setApiKey = (key: string) => {
     if (key) {
         localStorage.setItem('mcp_api_key', key);

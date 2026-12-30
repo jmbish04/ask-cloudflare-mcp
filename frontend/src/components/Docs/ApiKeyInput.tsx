@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useStudioStore } from '../../stores/useStudioStore';
+import { setApiKey } from '../../utils/api';
 
 export const ApiKeyInput: React.FC = () => {
     const [key, setKey] = useState('');
@@ -16,10 +17,11 @@ export const ApiKeyInput: React.FC = () => {
 
     const handleSave = () => {
         document.cookie = `cf_worker_key=${key}; path=/; max-age=31536000; SameSite=Strict`;
+        setApiKey(key); // The other pages read the key from here
         // In a real app, validate key or update store "isAuthed" state
         // For now, we simulate "User Logged In"
         // setSession('demo-session', { id: 'dev', name: 'Developer', avatar: '' }); 
-        alert('API Key Saved to Cookies');
+        alert('API key saved in this browser');
         window.location.reload(); // Reload to refresh Scalar with new key
     };
 
