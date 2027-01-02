@@ -15,7 +15,12 @@ export class ChatAgent extends BaseAgent<Env, ChatState> {
     async onRequest(request: Request) {
         if (request.method === "POST") {
             try {
-                const { prompt, provider = "gemini", stream = false, health_check = false } = await request.json() as { prompt: string, provider?: 'gemini' | 'openai', stream?: boolean, health_check?: boolean };
+                const { prompt, provider, stream = false, health_check = false } = await request.json() as {
+                    prompt: string;
+                    provider?: 'gemini' | 'openai' | 'worker-ai';
+                    stream?: boolean;
+                    health_check?: boolean;
+                };
 
                 if (health_check) {
                     const health = await this.performSelfHealthCheck();
@@ -26,9 +31,12 @@ export class ChatAgent extends BaseAgent<Env, ChatState> {
                     return Response.json({ error: "Missing prompt" }, { status: 400 });
                 }
 
-                if (stream) {
+                const hasOpenAiKey = Boolean((this.env as unknown as Record<string, unknown>).OPENAI_API_KEY);
+                const selectedProvider = provider ?? (hasOpenAiKey ? "openai" : "worker-ai");
+
+                if (stream && selectedProvider !== "worker-ai") {
                     // Use the new streamResponse method
-                    const result = await this.streamResponse(prompt, provider);
+                    const result = await this.streamResponse(prompt, selectedProvider);
                     // Return the stream directly associated with the AI SDK result
                     // @ts-ignore - method exists in runtime
                     return result.toDataStreamResponse();
@@ -36,13 +44,15 @@ export class ChatAgent extends BaseAgent<Env, ChatState> {
 
                 // Standard Generation
                 let responseText = "";
-                if (provider === "openai") {
+                if (selectedProvider === "openai") {
                     responseText = await this.generateTextWithOpenAI(prompt);
+                } else if (selectedProvider === "worker-ai") {
+                    responseText = await this.generateTextWithWorkerAI(prompt);
                 } else {
                     responseText = await this.generateTextWithGemini(prompt);
                 }
 
-                return Response.json({ response: responseText, provider });
+                return Response.json({ response: responseText, provider: selectedProvider });
 
             } catch (error) {
                 console.error("ChatAgent Error:", error);

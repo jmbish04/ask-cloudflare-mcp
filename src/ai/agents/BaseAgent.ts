@@ -24,7 +24,7 @@ import { VectorizeService } from "../../data/vectorize_service";
 import { createGeminiClient, getGeminiModel } from "../providers/gemini";
 import { createOpenAIClient, getOpenAIModel } from "../providers/openai";
 import { generateText as generateTextWorkerAI, generateStructured as generateStructuredWorkerAI } from "../providers/worker-ai";
-import { generateObject, streamText, tool } from 'ai';
+import { generateObject, streamText, tool, zodSchema } from 'ai';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';
 import { z } from "zod";
@@ -37,6 +37,7 @@ import { AgentState } from "./types";
 export abstract class BaseAgent<E extends Env = Env, S extends AgentState = AgentState> extends Agent<E, S> {
 
     abstract agentName: string;
+    initialState: S = { history: [] } as S;
 
     // -- LOGGING --
     protected async logChat(role: string, content: string, metadata: any = {}) {
@@ -77,7 +78,7 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
     // -- GENERATION PRIMITIVES --
 
     async generateTextWithGemini(prompt: string) {
-        const history = this.state.history || [];
+        const history = this.state?.history || [];
         const client = createGeminiClient(this.env);
         const modelName = getGeminiModel(this.env);
 
@@ -100,6 +101,7 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
 
         // Update State
         this.setState({
+            ...(this.state || {}),
             history: [
                 ...history,
                 { role: 'user', content: prompt },
@@ -111,7 +113,7 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
     }
 
     async generateTextWithOpenAI(prompt: string) {
-        const history = this.state.history || [];
+        const history = this.state?.history || [];
         const client = createOpenAIClient(this.env);
         const modelName = getOpenAIModel(this.env);
 
@@ -136,6 +138,7 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
 
         // Update State
         this.setState({
+            ...(this.state || {}),
             history: [
                 ...history,
                 { role: 'user', content: prompt },
@@ -165,8 +168,9 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
         await this.logChat('assistant', responseText, { provider: 'worker-ai', model: 'gpt-oss-120b' });
 
         // Update State
-        const history = this.state.history || [];
+        const history = this.state?.history || [];
         this.setState({
+            ...(this.state || {}),
             history: [
                 ...history,
                 { role: 'user', content: prompt },
@@ -230,10 +234,16 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
             // But we lack the lib. 
             // Let's implement it and assume strict JSON schema is passed or Zod object shape closely matches.
 
+            const rawSchema =
+                schema && typeof schema === 'object' && '_def' in schema
+                    ? (zodSchema(schema).jsonSchema as Record<string, unknown>)
+                    : (schema as unknown as Record<string, unknown>);
+            const { $schema: _unusedSchema, ...jsonSchema } = rawSchema;
+
             const result = await generateStructuredWorkerAI<T>(
                 this.env.AI,
                 prompt,
-                schema as any, // Expecting JSON Schema compatible object 
+                jsonSchema,
                 { reasoningEffort: 'medium' }
             );
 
@@ -241,8 +251,9 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
             await this.logChat('user', prompt, { provider, model: 'llama-3.3', type: 'structured' });
             await this.logChat('assistant', JSON.stringify(result), { provider, model: 'llama-3.3', type: 'structured' });
 
-            const history = this.state.history || [];
+            const history = this.state?.history || [];
             this.setState({
+                ...(this.state || {}),
                 history: [
                     ...history,
                     { role: 'user', content: prompt },
@@ -272,8 +283,9 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
         await this.logChat('assistant', JSON.stringify(result.object), { provider, model, type: 'structured' });
 
         // Update State (Structured responses also append to history as interactions)
-        const history = this.state.history || [];
+        const history = this.state?.history || [];
         this.setState({
+            ...(this.state || {}),
             history: [
                 ...history,
                 { role: 'user', content: prompt },
@@ -292,7 +304,7 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
         model?: string
     ) {
         let modelInstance;
-        const currentHistory = this.state.history || [];
+        const currentHistory = this.state?.history || [];
 
         if (provider === 'gemini') {
             const google = createGoogleGenerativeAI({
@@ -344,8 +356,9 @@ export abstract class BaseAgent<E extends Env = Env, S extends AgentState = Agen
 
                 // Update State
                 // We need to re-read state just in case, but typically in DO it's strict serial
-                const latestHistory = this.state.history || [];
+                const latestHistory = this.state?.history || [];
                 this.setState({
+                    ...(this.state || {}),
                     history: [
                         ...latestHistory,
                         { role: 'user', content: prompt },

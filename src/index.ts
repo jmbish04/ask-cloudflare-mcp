@@ -1,4 +1,5 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
+import { getAgentByName } from "agents";
 import { cors } from "hono/cors";
 import apiRoutes from "./routes/api";
 import healthRoutes from "./routes/health";
@@ -33,8 +34,7 @@ app.route("/api/container", containerRoutes);
 
 // Chat Agent Route
 app.post("/api/chat", async (c) => {
-  const id = c.env.CHAT_AGENT.idFromName("default");
-  const stub = c.env.CHAT_AGENT.get(id);
+  const stub = await getAgentByName(c.env.CHAT_AGENT, "default");
   // Forward the request to the Durable Object
   return stub.fetch(c.req.raw);
 });
