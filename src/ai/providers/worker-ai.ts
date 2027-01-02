@@ -96,8 +96,23 @@ export async function generateText(
     let textResult = "";
 
     // Handle Responses API output format
-    if (typeof response === "object" && response !== null && "response" in response) {
-      textResult = (response as any).response;
+    if (typeof response === "string") {
+      textResult = response;
+    } else if (typeof response === "object" && response !== null) {
+      if ("response" in response && typeof (response as any).response === "string") {
+        textResult = (response as any).response;
+      } else if ("output_text" in response && typeof (response as any).output_text === "string") {
+        textResult = (response as any).output_text;
+      } else if (Array.isArray((response as any).output)) {
+        textResult = (response as any).output
+          .filter((item: any) => item?.type === "message" && Array.isArray(item.content))
+          .flatMap((item: any) => item.content)
+          .filter((part: any) => part?.type === "output_text" && typeof part.text === "string")
+          .map((part: any) => part.text)
+          .join("");
+      } else {
+        textResult = JSON.stringify(response);
+      }
     } else {
       textResult = String(response);
     }

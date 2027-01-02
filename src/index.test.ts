@@ -1,6 +1,8 @@
 import { expect, mock, test } from "bun:test";
 
-class Stub {}
+class Stub {
+  constructor(public ctx?: unknown, public env?: unknown) {}
+}
 mock.module("cloudflare:workers", () => ({ DurableObject: Stub, WorkerEntrypoint: Stub, WorkflowEntrypoint: Stub, RpcTarget: Stub, env: {} }));
 mock.module("cloudflare:email", () => ({ EmailMessage: Stub }));
 

@@ -1,4 +1,5 @@
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
+import { getAgentByName } from "agents";
 import { streamText } from "hono/streaming";
 import yaml from 'yaml';
 import {
@@ -797,14 +798,25 @@ const chatAgentRoute = createRoute({
       content: {
         "application/json": {
           schema: z.object({
-            prompt: z.string()
+            prompt: z.string(),
+            provider: z.enum(["gemini", "openai", "worker-ai"]).optional()
           })
         }
       }
     }
   },
   responses: {
-    200: { description: "Agent response", content: { "application/json": { schema: z.object({ response: z.string() }) } } },
+    200: {
+      description: "Agent response",
+      content: {
+        "application/json": {
+          schema: z.object({
+            response: z.string(),
+            provider: z.string().optional()
+          })
+        }
+      }
+    },
     500: { description: "Error" }
   }
 });
@@ -854,17 +866,15 @@ app.openapi(architectRoute, async (c) => {
 
 app.openapi(chatAgentRoute, async (c) => {
   try {
-    const { prompt } = c.req.valid("json");
+    const { prompt, provider } = c.req.valid("json");
     const sessionId = c.req.query("sessionId") || "default";
 
-    // Get Durable Object ID
-    const id = c.env.CHAT_AGENT.idFromName(sessionId);
-    const stub = c.env.CHAT_AGENT.get(id);
+    const stub = await getAgentByName(c.env.CHAT_AGENT, sessionId);
 
     // Call the Agent
     const response = await stub.fetch(new Request("https://agent/chat", {
       method: "POST",
-      body: JSON.stringify({ prompt }),
+      body: JSON.stringify({ prompt, ...(provider ? { provider } : {}) }),
       headers: { "Content-Type": "application/json" }
     }));
 
